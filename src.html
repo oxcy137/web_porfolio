@@ -904,17 +904,18 @@ async function go(){
         setTimeout(function(){e.style.display='none'},1800);
     }
 }
-document.getElementById('agateBtn').addEventListener('click',go);
-document.getElementById('agatePass').addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key==='Go')go()});
-const agateEye=document.getElementById('agateEye');
-agateEye.addEventListener('click',function(){
-    const pw=document.getElementById('agatePass'),on=pw.type==='password';
-    pw.type=on?'text':'password';
-    agateEye.classList.toggle('visible',on);
-    agateEye.setAttribute('aria-label',on?'Ocultar contraseña':'Mostrar contraseña');
-    agateEye.setAttribute('aria-pressed',on?'true':'false');
-});
-setTimeout(function(){document.getElementById('agatePass').focus()},350);
+// Portfolio público: entrar SIN contraseña (se descifra solo). Cada proyecto protegido conserva su propio data-pass.
+(async function(){
+    const html=await tryPass('uxfolio2026');
+    if(html!==null){
+        const agate=document.getElementById('agate');
+        if(agate)agate.classList.add('hide');
+        document.getElementById('mainPage').innerHTML=html;
+        const pl=document.getElementById('preloader');
+        if(pl)pl.style.display='none';
+        init();
+    }
+})();
 
 // ═══ INIT (corre solo tras descifrar el contenido) ═══
 function init(){
