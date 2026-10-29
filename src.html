@@ -476,7 +476,7 @@
         .rv.vis{opacity:1;transform:translateY(0)}
         .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
 
-        @media(max-width:900px){.cgrid{grid-template-columns:1fr}.ftop{flex-direction:column}}
+        @media(max-width:900px){.page{scroll-snap-type:none}.cgrid{grid-template-columns:1fr}.ftop{flex-direction:column}}
         @media(max-width:768px){
             .page section{padding:80px 20px}
             .topbar{padding:10px 16px}
@@ -490,8 +490,34 @@
             .ri{width:44px;height:44px}.ri svg{width:16px;height:16px}.ri .rl{display:none}
             .top-socials{gap:5px}.soc-icon{width:34px;height:34px}.soc-icon svg{width:13px;height:13px}
             .vmodal-foot{flex-direction:column;align-items:flex-start}
+            .pprev{height:200px}
+            .pbody{padding:22px 20px 24px}
+            .vmodal{padding:12px}
+            .vmodal-box{border-radius:18px}
+            .vmodal-head{padding:14px 16px}
+            .pm-content{padding:22px 20px 26px}
+            .vmodal-foot{padding:12px 16px}
+            .modal .glass-inner{padding:32px 22px}
+            .pm-passbox{flex-wrap:wrap}
+            .pm-unlock{flex:1}
+            footer{padding:40px 20px 30px}
+            .fcols{gap:24px;flex-wrap:wrap}
+            .sh{max-width:100%}
         }
-        @media(max-width:480px){.hero h1{font-size:32px}.hero-text{font-size:15px}.hbtns{flex-direction:column;align-items:center}.hstats{flex-direction:column;gap:14px}.top-socials{display:none}.logo-btn{font-size:16px;padding:8px 16px}}
+        @media(max-width:480px){.hero-card .glass-inner{padding:34px 20px}.hero h1{font-size:32px}.hero-text{font-size:15px}.hbtns{flex-direction:column;align-items:center}.hstats{gap:18px;margin-top:28px;padding-top:22px}.sn{font-size:22px}.stxt{font-size:9px}.top-socials{display:none}.logo-btn{font-size:16px;padding:8px 16px}.pprev{height:180px}}
+        @media(max-width:400px){
+            .logo-btn{left:16px;font-size:14px;padding:7px 12px}
+            .mnav-btn{padding:8px 12px;font-size:11px;gap:5px}
+            .mnav-btn svg{width:12px;height:12px}
+        }
+        @media(hover:none){
+            .pplay{opacity:1;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;align-items:flex-end;justify-content:flex-end;padding:14px}
+            .pplay-btn{width:46px;height:46px;transform:none;animation:none!important}
+            .pplay-btn svg{width:18px;height:18px}
+            .glass-inner:hover{transform:none}
+            .pcard:hover .pthumb{transform:none}
+            .scard:hover .glass-inner{transform:none}
+        }
         /* access gate */
         .agate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(1200px 600px at 80% -10%,rgba(220,20,60,.12),transparent 60%),var(--bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .5s ease,visibility .5s ease}
         .agate.hide{opacity:0;visibility:hidden;pointer-events:none}
