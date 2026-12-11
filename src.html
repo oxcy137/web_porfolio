@@ -95,8 +95,8 @@
         html{scroll-behavior:smooth}
         body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;transition:background .6s,color .6s}
         body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(220,20,60,.04) 1px,transparent 1px);background-size:28px 28px}
-        .page{position:relative;z-index:1;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
-        .page section{scroll-snap-align:start;scroll-snap-stop:always;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 40px;position:relative}
+        .page{position:relative;z-index:1;height:100vh;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth}
+        .page section{scroll-snap-align:start;scroll-snap-stop:normal;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 40px;position:relative}
 
         .preloader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity .5s,visibility .5s}
         .preloader.done{opacity:0;visibility:hidden;pointer-events:none}
@@ -180,18 +180,31 @@
         .nav-link.active{color:var(--t1);background:var(--g1);box-shadow:0 2px 8px rgba(220,20,60,.06)}
         .nav-link.active::after{transform:scaleX(1)}
 
-        /* Mobile nav drawer (nav-pill hidden <900px) */
-        .mnav-btn{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:660;display:none;align-items:center;gap:7px;padding:9px 18px;border-radius:50px;background:var(--g2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--b2);box-shadow:0 4px 16px rgba(220,20,60,.05);cursor:pointer;color:var(--t1);font-size:12px;font-weight:500;letter-spacing:.3px;transition:all .3s}
-        .mnav-btn svg{width:14px;height:14px;color:var(--cr);transition:all .3s}
-        .mnav-btn:hover{color:var(--cr);box-shadow:0 6px 20px rgba(220,20,60,.1)}
-        .mnav-btn.open svg{transform:rotate(90deg)}
-        #mdraw{position:fixed;top:0;left:0;right:0;z-index:655;display:flex;flex-direction:column;gap:2px;padding:74px 18px 18px;background:var(--g1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--b1);box-shadow:0 12px 40px rgba(0,0,0,.08);transform:translateY(-110%);transition:transform .45s cubic-bezier(.22,1,.36,1);visibility:hidden}
-        #mdraw.show{transform:translateY(0);visibility:visible}
-        #mdraw a{font-size:15px;font-weight:500;letter-spacing:.3px;color:var(--t3);text-decoration:none;padding:12px 14px;border-radius:12px;transition:all .25s;position:relative}
-        #mdraw a:hover,#mdraw a.active{color:var(--t1);background:rgba(220,20,60,.07)}
-        #mdraw a::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:0;border-radius:3px;background:var(--cr);transition:height .25s}
-        #mdraw a.active::before{height:18px}
-        @media(max-width:900px){.nav-pill{display:none}.mnav-btn{display:flex}}
+        /* Mobile: nav-pill becomes a horizontal scrollable strip (no drawer) */
+        @media(max-width:900px){
+            .mnav-btn{display:none}
+            .top-socials{display:none}
+            .topbar{top:14px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 200px);padding:0;justify-content:center;z-index:620}
+            .topbar.scrolled{top:10px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:none;box-shadow:none;padding:0}
+            .nav-pill{display:flex;width:max-content;max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;justify-content:center;gap:2px;padding:5px;border-radius:50px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;box-shadow:0 8px 28px rgba(220,20,60,.10);scroll-behavior:smooth}
+            .nav-pill::-webkit-scrollbar{display:none}
+            .nav-link{flex:0 0 auto;padding:8px 13px;font-size:12px;scroll-snap-align:center}
+            .nav-link.active{background:var(--cr);color:#fff;box-shadow:0 4px 14px rgba(220,20,60,.35)}
+            .nav-link.active::after{display:none}
+        }
+
+        /* Left vertical icon rail (desktop) */
+        .side-rail{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:590;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px;border-radius:50px;background:var(--g2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--b2);box-shadow:0 4px 16px rgba(220,20,60,.05);transition:all .6s}
+        .rail-link{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--t3);text-decoration:none;transition:all .3s;position:relative}
+        .rail-link svg{width:19px;height:19px;stroke-width:1.6}
+        .rail-link:hover{color:var(--t1);background:var(--g1)}
+        .rail-link.active{color:var(--cr);background:var(--g1)}
+        .rail-link.active::before{content:'';position:absolute;left:-11px;top:50%;transform:translateY(-50%);width:3px;height:16px;border-radius:3px;background:linear-gradient(180deg,var(--cr),var(--crb))}
+        [data-theme="dark"] .rail-link.active{background:rgba(50,50,70,.5);color:var(--crb)}
+        .video-on .side-rail{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.1)!important}
+        .video-on .rail-link{color:rgba(255,255,255,.5)!important}
+        .video-on .rail-link.active,.video-on .rail-link:hover{color:#fff!important}
+        @media(max-width:900px){.side-rail{display:none}}
 
         /* Social icons - floating individually */
         .top-socials{position:fixed;top:14px;right:24px;z-index:610;display:flex;align-items:center;gap:8px}
@@ -377,6 +390,32 @@
         .vmodal-sub{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
         .vmodal-close{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:16px;transition:all .3s;flex-shrink:0}
         .vmodal-close:hover{background:var(--cr);border-color:var(--cr);transform:rotate(90deg)}
+        /* Background settings modal */
+        .bg-modal .vmodal-box{max-width:780px}
+        .bg-body{flex:1;overflow-y:auto;padding:22px 24px 26px;display:flex;flex-direction:column;gap:18px}
+        .bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+        .bg-tile{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#16161f;cursor:pointer;padding:0;transition:all .3s;display:block}
+        .bg-tile:hover{transform:translateY(-3px);border-color:rgba(220,20,60,.4);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+        .bg-tile.active{border-color:var(--cr);box-shadow:0 0 0 2px rgba(220,20,60,.35),0 12px 30px rgba(220,20,60,.2)}
+        .bg-thumb{position:absolute;inset:0;display:block}
+        .bg-thumb video,.bg-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+        .bg-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.7))}
+        .bg-tname{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;font-size:12px;font-weight:600;color:#fff;letter-spacing:.3px;text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:left}
+        .bg-tile.active .bg-tname::before{content:'✓ ';color:var(--cr)}
+        .bg-hint{display:none;text-align:center;padding:28px 16px;border:1px dashed rgba(255,255,255,.16);border-radius:16px;color:rgba(255,255,255,.5);font-size:13px;line-height:1.7}
+        .bg-actions{display:flex;gap:10px;flex-wrap:wrap}
+        .bg-upload,.bg-none{position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:50px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .3s;border:1px solid rgba(255,255,255,.14);color:#fff;background:rgba(255,255,255,.06)}
+        .bg-upload:hover,.bg-none:hover{background:rgba(220,20,60,.16);border-color:rgba(220,20,60,.4)}
+        .bg-upload{overflow:hidden}
+        .bg-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+        .bg-upload svg{width:15px;height:15px}
+        .bg-none{color:rgba(255,255,255,.62)}
+        .bg-op{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+        .bg-op>span{font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.3px}
+        .bg-op-dots{display:flex;gap:9px}
+        .bg-dot{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.18);cursor:pointer;transition:all .25s;position:relative;background:rgba(255,255,255,.04)}
+        .bg-dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:rgba(255,255,255,var(--f,.2))}
+        .bg-dot.on{border-color:var(--cr);box-shadow:0 0 0 2px rgba(220,20,60,.3)}
         .vmodal-body{position:relative;background:transparent;max-height:62vh;overflow-y:auto}
         .pm-content{padding:30px 34px 34px;display:flex;flex-direction:column;gap:20px}
         .pm-desc{font-size:14px;color:rgba(255,255,255,.62);line-height:1.75;font-weight:300}
@@ -396,12 +435,15 @@
         .pm-lock{display:none;align-items:flex-start;gap:10px;padding:15px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18);font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.55}
         .pm-lock svg{width:18px;height:18px;color:var(--cr);flex-shrink:0;margin-top:1px}
         .pm-passbox{display:none;align-items:center;gap:10px}
-        .pm-passbox input{flex:1;min-width:0;padding:13px 16px;border-radius:12px;border:1px solid var(--b1);background:var(--w1);color:var(--t1);font-size:13.5px;outline:none;transition:border-color .25s,box-shadow .25s;font-family:'Inter',sans-serif}
+        .pm-passbox input{flex:1;min-width:0;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:13.5px;outline:none;transition:border-color .25s,box-shadow .25s;font-family:'Inter',sans-serif}
+        .pm-passbox input::placeholder{color:rgba(255,255,255,.45)}
         .pm-passbox input:focus{border-color:var(--cr);box-shadow:0 0 0 4px rgba(220,20,60,.1)}
         .pm-passbox input.err{border-color:var(--cr);box-shadow:0 0 0 4px rgba(220,20,60,.12)}
         .pm-unlock{padding:13px 20px;border-radius:12px;background:linear-gradient(135deg,var(--cr),var(--crd));color:#fff;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:all .3s;box-shadow:0 6px 20px rgba(220,20,60,.35);white-space:nowrap}
         .pm-unlock:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(220,20,60,.5)}
         .pm-unlock.ok{background:linear-gradient(135deg,#25d366,#1fa855);box-shadow:0 6px 20px rgba(37,211,102,.35)}
+        .pm-guest{display:none;margin-top:12px;padding:13px 22px;border-radius:12px;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#fff;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .3s}
+        .pm-guest:hover{border-color:var(--cr);background:rgba(220,20,60,.1);transform:translateY(-2px)}
         .pm-err{display:none;font-size:12px;font-weight:600;color:var(--cr);margin-top:-12px}
         .pm-err.show{display:block}
         .pm-soon{display:none;align-items:center;gap:10px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18);font-size:13px;color:rgba(255,255,255,.55);line-height:1.5}
@@ -449,8 +491,8 @@
         .field input:focus,.field textarea:focus,.field select:focus{border-color:rgba(220,20,60,.25);box-shadow:0 0 0 3px rgba(220,20,60,.06);background:var(--gh)}
         .field textarea{resize:vertical;min-height:100px}
         .sendbtn{display:inline-flex;align-items:center;gap:8px;padding:15px 36px;border-radius:50px;background:linear-gradient(135deg,var(--cr),var(--crd));color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;transition:all .35s;box-shadow:0 4px 18px rgba(220,20,60,.3);align-self:flex-start;position:relative;overflow:hidden}
-        .bm:active,.bg2:active,.sendbtn:active,.plink:active,.pm-link:active,.pm-ask:active,.agate-btn:active,.qnext:active,.ri:active,.mnav-l:active{transform:scale(.96)}
-        .bm:active,.bg2:active,.sendbtn:active,.plink:active,.pm-link:active,.pm-ask:active,.agate-btn:active,.qnext:active,.ri:active,.mnav-l:active{box-shadow:0 2px 8px rgba(220,20,60,.25)}
+        .bm:active,.bg2:active,.sendbtn:active,.plink:active,.pm-link:active,.pm-ask:active,.agate-btn:active,.qnext:active,.ri:active{transform:scale(.96)}
+        .bm:active,.bg2:active,.sendbtn:active,.plink:active,.pm-link:active,.pm-ask:active,.agate-btn:active,.qnext:active,.ri:active{box-shadow:0 2px 8px rgba(220,20,60,.25)}
         .sendbtn::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.2),transparent)}
         .sendbtn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(220,20,60,.4)}
         .sendbtn svg{width:15px;height:15px;transition:transform .3s}
@@ -483,7 +525,7 @@
         .rv.vis{opacity:1;transform:translateY(0)}
         .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
 
-        @media(max-width:900px){.page{scroll-snap-type:none}.cgrid{grid-template-columns:1fr}.ftop{flex-direction:column}}
+        @media(max-width:900px){.page{scroll-snap-type:y proximity}.cgrid{grid-template-columns:1fr}.ftop{flex-direction:column}}
         @media(max-width:768px){
             .page section{padding:80px 20px}
             .topbar{padding:10px 16px}
@@ -539,6 +581,7 @@
         .agate-field svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--t3);fill:none;stroke-width:2;stroke-linecap:round}
         .agate-field input:focus{border-color:var(--cr);box-shadow:0 0 0 4px rgba(220,20,60,.1)}
         .agate-field input{padding-right:44px}
+        .agate-field input::placeholder{color:var(--t3)}
         .agate-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;border-radius:10px;color:var(--t3);transition:color .2s,background .2s}
         .agate-eye:hover{color:var(--t1);background:var(--b1)}
         .agate-eye svg{position:static;transform:none;width:19px;height:19px;stroke:currentColor}
@@ -586,8 +629,7 @@
     <svg class="bg-wave bg-wave-1" viewBox="0 0 2400 320" preserveAspectRatio="none"><path d="M0,288C150,260,350,310,550,285C750,260,950,220,1150,245C1350,270,1550,320,1750,290C1950,260,2150,230,2400,260L2400,320L0,320Z" fill="var(--w1)"/></svg>
 </div>
 
-<label class="vid-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span class="vt">Video</span><span class="vn" id="vname"></span><input type="file" accept="video/*" id="vidInput"></label>
-<div class="vid-ctrls" id="vidCtrls"><button class="vcb" id="vidDel" aria-label="Quitar video">✕</button><button class="vcb" id="vidOp" aria-label="Ajustar opacidad del video">○</button></div>
+<button class="vid-btn" id="bgBtn" aria-haspopup="dialog" aria-controls="bgModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 3.6 15a1.7 1.7 0 0 0-1.55-1H2a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 3.6 8a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8 3.6h.09A1.7 1.7 0 0 0 9 2.05V2a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 3.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 8v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg><span class="vt">Fondo</span><span class="vn" id="vname"></span></button>
 
 <!-- LOGO BUTTON - fixed top left -->
 <a href="#hero" class="logo-btn" id="logoBtn">Uxfolio<span class="ldot"></span></a>
@@ -604,16 +646,16 @@
     </nav>
 </header>
 
-<!-- MOBILE NAV DRAWER -->
-<button class="mnav-btn" id="mnavBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mdraw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>Secciones</span></button>
-<nav id="mdraw" aria-label="Navegación móvil">
-    <a class="mnav-l" href="#hero" data-s="hero">Inicio</a>
-    <a class="mnav-l" href="#about" data-s="about">Sobre Mí</a>
-    <a class="mnav-l" href="#projects" data-s="projects">Proyectos</a>
-    <a class="mnav-l" href="#services" data-s="services">Servicios</a>
-    <a class="mnav-l" href="#process" data-s="process">Proceso</a>
-    <a class="mnav-l" href="#contact" data-s="contact">Contacto</a>
+<!-- LEFT VERTICAL ICON RAIL -->
+<nav class="side-rail" id="sideRail" aria-label="Navegación lateral">
+    <a class="rail-link active" href="#hero" data-s="hero" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></a>
+    <a class="rail-link" href="#about" data-s="about" aria-label="Sobre Mí" title="Sobre Mí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
+    <a class="rail-link" href="#projects" data-s="projects" aria-label="Proyectos" title="Proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
+    <a class="rail-link" href="#services" data-s="services" aria-label="Servicios" title="Servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg></a>
+    <a class="rail-link" href="#process" data-s="process" aria-label="Proceso" title="Proceso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><path d="M11 6h9M11 12h9M11 18h9"/></svg></a>
+    <a class="rail-link" href="#contact" data-s="contact" aria-label="Contacto" title="Contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
 </nav>
+
 
 <!-- SOCIAL ICONS - floating individually, fixed top right -->
 <div class="top-socials" id="topSocials">
@@ -650,6 +692,34 @@
 </div>
 
 <!-- PROJECT MODAL -->
+<div class="vmodal bg-modal" id="bgModal" role="dialog" aria-modal="true" aria-label="Fondo de pantalla">
+    <div class="vmodal-box">
+        <div class="vmodal-head">
+            <div>
+                <div class="vmodal-title">Fondo</div>
+                <div class="vmodal-sub">Elegí un video de fondo</div>
+            </div>
+            <button class="vmodal-close" id="bgClose" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="bg-body">
+            <div class="bg-grid" id="bgGrid"></div>
+            <div class="bg-hint" id="bgHint">Todavía no hay fondos guardados.<br>Subí un video para empezar.</div>
+            <div class="bg-actions">
+                <label class="bg-upload">
+                    <input type="file" accept="video/*" id="bgUpload">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    Subir video
+                </label>
+                <button class="bg-none" id="bgNone">Sin fondo</button>
+            </div>
+            <div class="bg-op">
+                <span>Opacidad del velo</span>
+                <div class="bg-op-dots" id="bgOpDots"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Detalle del proyecto">
     <div class="vmodal-box">
         <div class="vmodal-head">
@@ -665,6 +735,7 @@
                 <div class="pm-tech" id="pmTech"></div>
                 <div class="pm-lock" id="pmLock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Este proyecto está protegido.<br>Ingresá la contraseña para desbloquearlo.</div>
                 <div class="pm-passbox"><input type="password" id="pmPassInput" placeholder="Contraseña del proyecto" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Contraseña del proyecto"><button type="button" class="pm-unlock" id="pmUnlock">Desbloquear</button><div class="pm-err" id="pmErr">Contraseña incorrecta</div></div>
+                <button type="button" class="pm-guest" id="pmGuest">Ver demo como invitado</button>
                 <a class="pm-link" id="pmLink" target="_blank" rel="noopener">Abrir proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
                 <div class="pm-soon" id="pmSoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Este proyecto todavía no está publicado online. ¡Próximamente!</div>
                 <a class="pm-ask" id="pmAsk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Quiero este proyecto — consultar por WhatsApp</a>
@@ -684,7 +755,7 @@
 
     <section class="projs" id="projects"><div class="sh rv"><div class="sl">Proyectos</div><h2 class="st shimmer">Trabajos<br>Seleccionados</h2><p class="ss">Tocá un trabajo para verlo en vivo. Los publicados se abren en una pestaña nueva.</p></div>
     <div class="pgrid" id="pgrid">
-        <div class="glass pcard rv rv-d1" data-url="https://oxcy137.github.io/barberia-web/" data-pass="planb2026" data-p="planb">
+        <div class="glass pcard rv rv-d1" data-url="https://oxcy137.github.io/barberia-web/" data-pass="uxfolio2026" data-p="planb">
             <div class="glass-inner">
                 <div class="pprev" data-open="planb">
                     <div class="pthumb" style="background-image:url('assets/img/planb.jpg'),radial-gradient(circle at 30% 40%,rgba(130,140,200,.2),transparent 60%)"></div>
@@ -722,7 +793,7 @@
                 </div>
             </div>
         </div>
-        <div class="glass pcard rv rv-d3" data-url="https://oxcy137.github.io/geardx/" data-pass="geardx2026" data-p="geardx">
+        <div class="glass pcard rv rv-d3" data-url="https://oxcy137.github.io/geardx/" data-pass="uxfolio2026" data-p="geardx">
             <div class="glass-inner">
                 <div class="pprev" data-open="geardx">
                     <div class="pthumb" style="background-image:url('assets/img/geardx.jpg'),radial-gradient(circle at 40% 60%,rgba(130,140,200,.16),transparent 55%)"></div>
@@ -741,7 +812,7 @@
                 </div>
             </div>
         </div>
-        <div class="glass pcard rv rv-d1" data-url="https://oxcy137.github.io/inkflow/" data-pass="inkflow2026" data-p="inkflow">
+        <div class="glass pcard rv rv-d1" data-url="https://oxcy137.github.io/inkflow/" data-pass="uxfolio2026" data-p="inkflow">
             <div class="glass-inner">
                 <div class="pprev" data-open="inkflow">
                     <div class="pthumb" style="background-image:url('assets/img/inkflow.jpg'),radial-gradient(circle at 60% 35%,rgba(130,140,200,.17),transparent 60%)"></div>
@@ -779,7 +850,7 @@
                 </div>
             </div>
         </div>
-        <div class="glass pcard rv rv-d1" data-p="gotham" data-url="https://oxcy137.github.io/gotham-os/">
+        <div class="glass pcard rv rv-d1" data-p="gotham" data-url="https://oxcy137.github.io/gotham-os/" data-pass="uxfolio2026">
             <div class="glass-inner">
                 <div class="pprev" data-open="gotham">
                     <div class="pthumb" style="background-image:url('assets/img/gotham.jpg'),radial-gradient(circle at 45% 40%,rgba(130,140,200,.16),transparent 60%)"></div>
@@ -817,7 +888,7 @@
                 </div>
             </div>
         </div>
-        <div class="glass pcard rv rv-d3" data-p="marmol" data-url="https://oxcy137.github.io/materia/">
+        <div class="glass pcard rv rv-d3" data-p="marmol" data-url="https://oxcy137.github.io/materia/" data-pass="uxfolio2026">
             <div class="glass-inner">
                 <div class="pprev" data-open="marmol">
                     <div class="pthumb" style="background-image:url('assets/img/marmol.jpg'),radial-gradient(circle at 30% 60%,rgba(130,140,200,.19),transparent 55%)"></div>
@@ -837,7 +908,7 @@
             </div>
         </div>
 
-        <div class="glass pcard rv rv-d1" data-p="axiom" data-url="https://oxcy137.github.io/axiom/" data-pass="axiom2026">
+        <div class="glass pcard rv rv-d1" data-p="axiom" data-url="https://oxcy137.github.io/axiom/" data-pass="uxfolio2026">
             <div class="glass-inner">
                 <div class="pprev" data-open="axiom">
                     <div class="pthumb" style="background-image:url('assets/img/axiom.jpg')"></div>
@@ -946,18 +1017,16 @@ page.addEventListener('scroll',()=>{
     $('#btt').classList.toggle('show',page.scrollTop>500);
     let cur='hero';
     $$('section[id]').forEach(s=>{if(page.scrollTop>=s.offsetTop-300)cur=s.id});
-    $$('.nav-link,.mnav-l').forEach(l=>l.classList.toggle('active',l.dataset.s===cur));
+    $$('.nav-link,.rail-link').forEach(l=>l.classList.toggle('active',l.dataset.s===cur));
+    const np=$('#navPill'),act=np?.querySelector('.nav-link.active');
+    if(act&&np.scrollWidth>np.clientWidth){const r=act.getBoundingClientRect(),pr=np.getBoundingClientRect();if(r.left<pr.left+6||r.right>pr.right-6){np.scrollLeft+=(r.left-pr.left)-(pr.width-r.width)/2}}
 },{passive:true});
 
 $('#btt').addEventListener('click',()=>page.scrollTo({top:0,behavior:'smooth'}));
 
-$$('.nav-link').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();$(l.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}));
+$$('.nav-link,.rail-link').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();$(l.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}));
 
 // Mobile nav drawer
-const mnb=$('#mnavBtn'),mdw=$('#mdraw');
-mnb.addEventListener('click',e=>{e.stopPropagation();const open=mdw.classList.toggle('show');mnb.classList.toggle('open',open);mnb.setAttribute('aria-expanded',open)});
-mdw.addEventListener('click',e=>{if(e.target.classList.contains('mnav-l')){mdw.classList.remove('show');mnb.classList.remove('open');mnb.setAttribute('aria-expanded','false')}});
-
 $('#logoBtn').addEventListener('click',e=>{e.preventDefault();page.scrollTo({top:0,behavior:'smooth'})});
 
 // Radial menu
@@ -966,7 +1035,7 @@ let mO=false;
 function setM(v){mO=typeof v==='boolean'?v:!mO;rw.classList.toggle('open',mO);hb.classList.toggle('open',mO);mb.classList.toggle('show',mO)}
 hb.addEventListener('click',e=>{e.stopPropagation();setM()});
 mb.addEventListener('click',()=>setM(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){setM(false);$('#quizModal').classList.remove('show');mdw.classList.remove('show');if(mnb)mnb.classList.remove('open');closeP()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setM(false);$('#quizModal').classList.remove('show');$('#bgModal').classList.remove('show');closeP()}});
 
 // Reveal
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1,rootMargin:'0px 0px -30px 0px',root:page});
@@ -992,17 +1061,72 @@ $('#shareBtn').addEventListener('click',e=>{e.stopPropagation();const doCopy=()=
 // Contact radial
 $('#contactRadial').addEventListener('click',e=>{e.stopPropagation();setM(false);setTimeout(()=>$('#contact').scrollIntoView({behavior:'smooth'}),300)});
 
-// Video
-const vi=$('#vidInput'),bv=$('#bgVideo'),vb=$('#videoBg'),vn=$('#vname'),bw=$('#bgWaves'),vc=$('#vidCtrls'),vo=$('#vidOp'),vl=$('#vol'),vt=$('.vt');
+// Video background + settings
+const bv=$('#bgVideo'),vb=$('#videoBg'),vn=$('#vname'),bw=$('#bgWaves'),vl=$('#vol'),vt=$('.vt');
+const bgModal=$('#bgModal'),bgGrid=$('#bgGrid'),bgHint=$('#bgHint');
+
+// Presets de fondo. Se agregan acá (ver tools/add-bg-video.sh).
+const BG_VIDEOS=[
+    // {name:'Ejemplo', src:'assets/video/ejemplo.mp4', poster:'assets/video/ejemplo.jpg'},
+];
+
 let oL=0;const oLs=[{l:'rgba(255,255,255,.05)',d:'rgba(13,13,20,.08)'},{l:'rgba(255,255,255,.2)',d:'rgba(13,13,20,.25)'},{l:'rgba(255,255,255,.4)',d:'rgba(13,13,20,.45)'},{l:'rgba(255,255,255,.6)',d:'rgba(13,13,20,.65)'}];
 function uO(){vl.style.background=(root.getAttribute('data-theme')==='dark'?oLs[oL].d:oLs[oL].l)}
-vi.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;bv.src=URL.createObjectURL(f);bv.play();vb.classList.add('on');bw.classList.add('dim');vc.classList.add('show');root.classList.add('video-on');if(vt)vt.style.display='none';vn.textContent=f.name.length>15?f.name.slice(0,15)+'…':f.name;oL=0;uO()});
-$('#vidDel').addEventListener('click',()=>{const s=bv.src;bv.pause();bv.removeAttribute('src');bv.load();vb.classList.remove('on');bw.classList.remove('dim');vc.classList.remove('show');root.classList.remove('video-on');vn.textContent='';if(vt)vt.style.display='';vi.value='';if(s)URL.revokeObjectURL(s)});
-vo.addEventListener('click',()=>{oL=(oL+1)%oLs.length;uO();vo.textContent=['○','◔','◑','◕'][oL]});
+function setActiveTile(key){bgGrid.querySelectorAll('.bg-tile').forEach(t=>t.classList.toggle('active',t.dataset.key===key))}
+function nameFmt(n){return n.length>15?n.slice(0,15)+'…':n}
+
+function applyBg(src,name,idx,persist){
+    if(!src){removeBg();return}
+    bv.src=src;bv.loop=true;bv.muted=true;bv.play().catch(()=>{});
+    vb.classList.add('on');bw.classList.add('dim');root.classList.add('video-on');
+    if(vt)vt.style.display='none';
+    vn.textContent=name?nameFmt(name):'';
+    setActiveTile(idx==null?null:'v'+idx);
+    if(persist){try{localStorage.setItem('bgv',String(idx))}catch(e){}}
+}
+function removeBg(){
+    bv.pause();bv.removeAttribute('src');bv.load();
+    vb.classList.remove('on');bw.classList.remove('dim');root.classList.remove('video-on');
+    vn.textContent='';if(vt)vt.style.display='';
+    setActiveTile(null);try{localStorage.removeItem('bgv')}catch(e){}
+}
+
+function openBg(){bgModal.classList.add('show')}
+function closeBg(){bgModal.classList.remove('show')}
+$('#bgBtn').addEventListener('click',openBg);
+$('#bgClose').addEventListener('click',closeBg);
+bgModal.addEventListener('click',e=>{if(e.target===bgModal)closeBg()});
+$('#bgNone').addEventListener('click',removeBg);
+$('#bgUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;applyBg(URL.createObjectURL(f),f.name,null,false);try{localStorage.removeItem('bgv')}catch(err){}e.target.value='';closeBg()});
+
+function renderBg(){
+    bgGrid.innerHTML='';
+    BG_VIDEOS.forEach((v,i)=>{
+        const el=document.createElement('button');
+        el.type='button';el.className='bg-tile';el.dataset.key='v'+i;
+        el.innerHTML=`<span class="bg-thumb">${v.poster?`<img src="${v.poster}" alt="" loading="lazy">`:`<video src="${v.src}" muted playsinline preload="metadata"></video>`}</span><span class="bg-tname">${v.name}</span>`;
+        const vid=el.querySelector('video');
+        if(vid){el.addEventListener('mouseenter',()=>{vid.play().catch(()=>{})});el.addEventListener('mouseleave',()=>{vid.pause();try{vid.currentTime=0}catch(e){}})}
+        el.addEventListener('click',()=>{applyBg(v.src,v.name,i,true);closeBg()});
+        bgGrid.appendChild(el);
+    });
+    bgHint.style.display=BG_VIDEOS.length?'none':'block';
+    const dots=$('#bgOpDots');dots.innerHTML='';
+    oLs.forEach((_,i)=>{
+        const d=document.createElement('button');d.type='button';d.className='bg-dot'+(i===oL?' on':'');
+        d.style.setProperty('--f',(0.12+i*0.2).toFixed(2));
+        d.addEventListener('click',()=>{oL=i;uO();dots.querySelectorAll('.bg-dot').forEach((x,j)=>x.classList.toggle('on',j===i))});
+        dots.appendChild(d);
+    });
+}
+
 new MutationObserver(()=>{if(vb.classList.contains('on'))uO()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
+renderBg();uO();
+try{const sv=localStorage.getItem('bgv');if(sv!=null){const i=+sv;if(BG_VIDEOS[i]){const v=BG_VIDEOS[i];applyBg(v.src,v.name,i,false)}}}catch(e){}
+
 // ═══ PROJECT DETAILS (open real work) ═══
-const vmodal=$('#vmodal'),pmTitle=$('#vmTitle'),pmSub=$('#vmSub'),pmDesc=$('#pmDesc'),pmTech=$('#pmTech'),pmLink=$('#pmLink'),pmSoon=$('#pmSoon'),pmClose=$('#vmClose'),pmLock=$('#pmLock'),pmPassInput=$('#pmPassInput'),pmUnlock=$('#pmUnlock'),pmErr=$('#pmErr'),pmAsk=$('#pmAsk');
+const vmodal=$('#vmodal'),pmTitle=$('#vmTitle'),pmSub=$('#vmSub'),pmDesc=$('#pmDesc'),pmTech=$('#pmTech'),pmLink=$('#pmLink'),pmSoon=$('#pmSoon'),pmClose=$('#vmClose'),pmLock=$('#pmLock'),pmPassInput=$('#pmPassInput'),pmUnlock=$('#pmUnlock'),pmErr=$('#pmErr'),pmAsk=$('#pmAsk'),pmGuest=$('#pmGuest');
 
 function closeP(){vmodal.classList.remove('show');pmErr.classList.remove('show')}
 pmClose.addEventListener('click',closeP);
@@ -1025,6 +1149,7 @@ function unlockProject(){
 pmPassInput.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Go')unlockProject()});
 pmPassInput.addEventListener('input',()=>{pmErr.classList.remove('show');pmPassInput.classList.remove('err')});
 pmUnlock.addEventListener('click',unlockProject);
+pmGuest.addEventListener('click',()=>{pmLink.style.display='inline-flex';pmLock.style.display='none';pmPassInput.parentElement.style.display='none';pmGuest.style.display='none'});
 
 function openP(id){
     const card=document.querySelector(`.pcard[data-p="${id}"]`);
@@ -1051,6 +1176,7 @@ function openP(id){
             pmPassInput.value='';
             pmPassInput.classList.remove('err');
             pmLock.style.display='block';
+            pmGuest.style.display='inline-flex';
             pmPassInput.parentElement.style.display='flex';
             pmUnlock.textContent='Desbloquear';
             pmUnlock.classList.remove('ok');
@@ -1059,6 +1185,7 @@ function openP(id){
         }else{
             pmLock.style.display='none';
             pmPassInput.parentElement.style.display='none';
+            pmGuest.style.display='none';
             pmLink.style.display='inline-flex';
         }
     }else{
