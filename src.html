@@ -1065,24 +1065,31 @@ $('#contactRadial').addEventListener('click',e=>{e.stopPropagation();setM(false)
 const bv=$('#bgVideo'),vb=$('#videoBg'),vn=$('#vname'),bw=$('#bgWaves'),vl=$('#vol'),vt=$('.vt');
 const bgModal=$('#bgModal'),bgGrid=$('#bgGrid'),bgHint=$('#bgHint');
 
-// Presets de fondo. Se agregan acá (ver tools/add-bg-video.sh).
+// Fondos incluidos en el sitio (ver tools/add-bg-video.sh).
 const BG_VIDEOS=[
     // {name:'Ejemplo', src:'assets/video/ejemplo.mp4', poster:'assets/video/ejemplo.jpg'},
 ];
+// Fondos subidos por el usuario desde la página (se guardan en IndexedDB).
+let bgCustom=[];
+
+let _bdb=null;
+function bgDB(){return new Promise((res,rej)=>{if(_bdb)return res(_bdb);const r=indexedDB.open('portfolio-bg',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('videos'))d.createObjectStore('videos',{keyPath:'id'})};r.onsuccess=()=>{_bdb=r.result;res(_bdb)};r.onerror=()=>rej(r.error)})}
+function idbAll(){return bgDB().then(db=>new Promise((res,rej)=>{const q=db.transaction('videos','readonly').objectStore('videos').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)}))}
+function idbPut(o){return bgDB().then(db=>new Promise((res,rej)=>{const q=db.transaction('videos','readwrite').objectStore('videos').put(o);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)}))}
 
 let oL=0;const oLs=[{l:'rgba(255,255,255,.05)',d:'rgba(13,13,20,.08)'},{l:'rgba(255,255,255,.2)',d:'rgba(13,13,20,.25)'},{l:'rgba(255,255,255,.4)',d:'rgba(13,13,20,.45)'},{l:'rgba(255,255,255,.6)',d:'rgba(13,13,20,.65)'}];
 function uO(){vl.style.background=(root.getAttribute('data-theme')==='dark'?oLs[oL].d:oLs[oL].l)}
 function setActiveTile(key){bgGrid.querySelectorAll('.bg-tile').forEach(t=>t.classList.toggle('active',t.dataset.key===key))}
 function nameFmt(n){return n.length>15?n.slice(0,15)+'…':n}
 
-function applyBg(src,name,idx,persist){
+function applyBg(src,name,key,persist){
     if(!src){removeBg();return}
     bv.src=src;bv.loop=true;bv.muted=true;bv.play().catch(()=>{});
     vb.classList.add('on');bw.classList.add('dim');root.classList.add('video-on');
     if(vt)vt.style.display='none';
     vn.textContent=name?nameFmt(name):'';
-    setActiveTile(idx==null?null:'v'+idx);
-    if(persist){try{localStorage.setItem('bgv',String(idx))}catch(e){}}
+    setActiveTile(key==null?null:key);
+    if(persist){try{localStorage.setItem('bgv',String(key))}catch(e){}}
 }
 function removeBg(){
     bv.pause();bv.removeAttribute('src');bv.load();
@@ -1097,20 +1104,35 @@ $('#bgBtn').addEventListener('click',openBg);
 $('#bgClose').addEventListener('click',closeBg);
 bgModal.addEventListener('click',e=>{if(e.target===bgModal)closeBg()});
 $('#bgNone').addEventListener('click',removeBg);
-$('#bgUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;applyBg(URL.createObjectURL(f),f.name,null,false);try{localStorage.removeItem('bgv')}catch(err){}e.target.value='';closeBg()});
+$('#bgUpload').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    const id='c'+Date.now();const url=URL.createObjectURL(f);
+    bgCustom.push({id,name:f.name,url,blob:f});
+    try{await idbPut({id,name:f.name,blob:f})}catch(err){}
+    renderBg();applyBg(url,f.name,id,true);closeBg();e.target.value='';
+});
 
+function bgTile(key,src,name,poster){
+    const el=document.createElement('button');
+    el.type='button';el.className='bg-tile';el.dataset.key=key;
+    el.innerHTML=`<span class="bg-thumb">${poster?`<img src="${poster}" alt="" loading="lazy">`:`<video src="${src}" muted playsinline preload="metadata"></video>`}</span><span class="bg-tname">${name}</span>`;
+    const vid=el.querySelector('video');
+    if(vid){el.addEventListener('mouseenter',()=>{vid.play().catch(()=>{})});el.addEventListener('mouseleave',()=>{vid.pause();try{vid.currentTime=0}catch(e){}})}
+    return el;
+}
 function renderBg(){
     bgGrid.innerHTML='';
     BG_VIDEOS.forEach((v,i)=>{
-        const el=document.createElement('button');
-        el.type='button';el.className='bg-tile';el.dataset.key='v'+i;
-        el.innerHTML=`<span class="bg-thumb">${v.poster?`<img src="${v.poster}" alt="" loading="lazy">`:`<video src="${v.src}" muted playsinline preload="metadata"></video>`}</span><span class="bg-tname">${v.name}</span>`;
-        const vid=el.querySelector('video');
-        if(vid){el.addEventListener('mouseenter',()=>{vid.play().catch(()=>{})});el.addEventListener('mouseleave',()=>{vid.pause();try{vid.currentTime=0}catch(e){}})}
-        el.addEventListener('click',()=>{applyBg(v.src,v.name,i,true);closeBg()});
+        const el=bgTile('v'+i,v.src,v.name,v.poster);
+        el.addEventListener('click',()=>{applyBg(v.src,v.name,'v'+i,true);closeBg()});
         bgGrid.appendChild(el);
     });
-    bgHint.style.display=BG_VIDEOS.length?'none':'block';
+    bgCustom.forEach(v=>{
+        const el=bgTile(v.id,v.url,v.name,null);
+        el.addEventListener('click',()=>{applyBg(v.url,v.name,v.id,true);closeBg()});
+        bgGrid.appendChild(el);
+    });
+    bgHint.style.display=(BG_VIDEOS.length+bgCustom.length)?'none':'block';
     const dots=$('#bgOpDots');dots.innerHTML='';
     oLs.forEach((_,i)=>{
         const d=document.createElement('button');d.type='button';d.className='bg-dot'+(i===oL?' on':'');
@@ -1122,8 +1144,18 @@ function renderBg(){
 
 new MutationObserver(()=>{if(vb.classList.contains('on'))uO()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
+function restoreBg(){
+    let sv=null;try{sv=localStorage.getItem('bgv')}catch(e){}
+    if(sv==null)return;
+    if(/^\d+$/.test(sv))sv='v'+sv;
+    if(sv[0]==='v'){const i=+sv.slice(1);const v=BG_VIDEOS[i];if(v)applyBg(v.src,v.name,sv,false)}
+    else{const c=bgCustom.find(x=>x.id===sv);if(c)applyBg(c.url,c.name,c.id,false)}
+}
 renderBg();uO();
-try{const sv=localStorage.getItem('bgv');if(sv!=null){const i=+sv;if(BG_VIDEOS[i]){const v=BG_VIDEOS[i];applyBg(v.src,v.name,i,false)}}}catch(e){}
+idbAll().then(list=>{
+    bgCustom=list.map(o=>({id:o.id,name:o.name,url:URL.createObjectURL(o.blob),blob:o.blob}));
+    renderBg();restoreBg();
+}).catch(()=>{restoreBg()});
 
 // ═══ PROJECT DETAILS (open real work) ═══
 const vmodal=$('#vmodal'),pmTitle=$('#vmTitle'),pmSub=$('#vmSub'),pmDesc=$('#pmDesc'),pmTech=$('#pmTech'),pmLink=$('#pmLink'),pmSoon=$('#pmSoon'),pmClose=$('#vmClose'),pmLock=$('#pmLock'),pmPassInput=$('#pmPassInput'),pmUnlock=$('#pmUnlock'),pmErr=$('#pmErr'),pmAsk=$('#pmAsk'),pmGuest=$('#pmGuest');
