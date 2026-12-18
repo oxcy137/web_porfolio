@@ -902,6 +902,8 @@
 
         /* ===== Marco de cristal con cortes en V a 45° (puntas hacia adentro) ===== */
         .aiw{position:relative;isolation:isolate}
+        .a3d{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+        .a3d.ruby-tilting{transition:transform .12s linear}
         .aib{border-radius:24px;border:1px solid rgba(255,255,255,.32);box-shadow:0 18px 44px -18px rgba(70,20,35,.45)}
         .afwrap{position:absolute;inset:-18px;display:block;pointer-events:none}
         .afwrap-h{z-index:3;
@@ -930,59 +932,105 @@
             -webkit-mask-position:0 0,calc(33.333% - 13.333px) 0,calc(66.666% + 13.333px) 0,calc(33.333% - 13.333px) 100%,calc(66.666% + 13.333px) 100%;
             -webkit-mask-composite:xor;
         }
+        .afglow{
+            position:absolute;inset:-30px;z-index:-1;border-radius:54px;pointer-events:none;
+            background:
+                radial-gradient(60% 55% at 50% 100%,rgba(255,40,85,.48),transparent 70%),
+                radial-gradient(55% 50% at 50% 0%,rgba(255,120,145,.4),transparent 70%);
+            filter:blur(22px);opacity:.8;animation:afBreathe 6s ease-in-out infinite;
+        }
+        @keyframes afBreathe{0%,100%{opacity:.62;transform:scale(.98)}50%{opacity:.95;transform:scale(1.03)}}
         .aframe{
             position:absolute;display:block;inset:0;z-index:0;pointer-events:none;border-radius:42px;
             padding:36px;
             border:1px solid rgba(255,255,255,.62);
             background:
-                linear-gradient(125deg,transparent 10%,rgba(255,255,255,.78) 19%,rgba(255,255,255,.14) 28%,transparent 40%),
-                linear-gradient(305deg,transparent 56%,rgba(255,255,255,.42) 65%,transparent 78%),
-                radial-gradient(130% 90% at 0% 0%,rgba(255,255,255,.78),transparent 52%),
-                radial-gradient(120% 90% at 100% 100%,rgba(255,60,100,.45),transparent 60%),
-                linear-gradient(140deg,
-                    rgba(255,255,255,.36) 0%,
-                    rgba(255,255,255,.10) 30%,
-                    rgba(255,170,190,.16) 52%,
-                    rgba(220,20,60,.16) 74%,
-                    rgba(255,255,255,.28) 100%);
-            -webkit-backdrop-filter:blur(20px) saturate(2.1) brightness(1.05);
-            backdrop-filter:blur(20px) saturate(2.1) brightness(1.05);
+                radial-gradient(120% 150% at var(--gx,30%) var(--gy,8%),rgba(255,255,255,.5) 0%,rgba(255,225,232,.18) 15%,rgba(255,255,255,0) 38%),
+                linear-gradient(155deg,
+                    rgba(255,255,255,.30) 0%,
+                    rgba(255,240,244,.10) 34%,
+                    rgba(255,175,195,.14) 56%,
+                    rgba(220,25,65,.24) 80%,
+                    rgba(140,10,35,.32) 100%);
+            -webkit-backdrop-filter:blur(24px) saturate(2) brightness(1.08);
+            backdrop-filter:blur(24px) saturate(2) brightness(1.08);
             box-shadow:
-                inset 0 1px 0 rgba(255,255,255,.92),
-                inset 0 -1px 0 rgba(255,255,255,.3),
-                inset 0 0 0 1px rgba(255,255,255,.22),
-                inset 0 0 22px rgba(255,255,255,.16),
-                inset 0 0 34px rgba(255,60,100,.1);
+                inset 0 1.5px 1px rgba(255,255,255,.95),
+                inset 0 -2px 4px rgba(255,200,212,.6),
+                inset 0 -14px 26px rgba(80,0,18,.45),
+                inset 0 14px 18px rgba(255,255,255,.14),
+                inset 8px 0 18px -10px rgba(255,150,170,.55),
+                inset -8px 0 18px -10px rgba(255,100,130,.5),
+                var(--sh);
+            transition:box-shadow .35s ease,border-color .35s ease,filter .35s ease,background .35s ease;
             -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
             -webkit-mask-composite:xor;
             mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
             mask-composite:exclude;
         }
-        [data-theme="dark"] .aframe,.video-on .aframe{
-            border-color:rgba(255,205,218,.34);
-            background:
-                linear-gradient(125deg,transparent 10%,rgba(255,235,240,.42) 19%,rgba(255,235,240,.08) 28%,transparent 40%),
-                linear-gradient(305deg,transparent 56%,rgba(255,190,205,.26) 65%,transparent 78%),
-                radial-gradient(130% 90% at 0% 0%,rgba(255,225,235,.46),transparent 52%),
-                radial-gradient(120% 90% at 100% 100%,rgba(220,20,60,.46),transparent 60%),
-                linear-gradient(140deg,
-                    rgba(255,225,235,.30) 0%,
-                    rgba(255,160,185,.10) 34%,
-                    rgba(210,25,60,.22) 60%,
-                    rgba(85,8,24,.30) 82%,
-                    rgba(255,190,205,.20) 100%);
-            box-shadow:
-                inset 0 1px 0 rgba(255,240,245,.6),
-                inset 0 -1px 0 rgba(255,200,215,.24),
-                inset 0 0 0 1px rgba(255,210,222,.18),
-                inset 0 0 22px rgba(255,220,230,.1),
-                inset 0 0 34px rgba(255,60,100,.14);
+        .aframe::before{
+            content:'';position:absolute;left:5%;right:5%;top:2px;height:46%;border-radius:50% 50% 40% 40%/80% 80% 24% 24%;
+            background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.24) 38%,rgba(255,255,255,0) 100%);
+            opacity:.78;pointer-events:none;z-index:1;mix-blend-mode:screen;filter:blur(.3px);
+            transition:opacity .3s,transform .3s;
         }
+        .aframe::after{
+            content:'';position:absolute;left:8%;right:8%;bottom:2px;height:42%;border-radius:50%;
+            background:radial-gradient(ellipse at 50% 100%,rgba(255,200,212,.68),rgba(255,60,100,.34) 45%,transparent 75%);
+            filter:blur(4px);opacity:.85;pointer-events:none;z-index:1;mix-blend-mode:screen;
+            transition:opacity .3s;
+        }
+        .afwrap-v::before{
+            content:'';position:absolute;inset:0;z-index:4;border-radius:42px;padding:2px;pointer-events:none;
+            background:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,120,150,.4) 22%,rgba(140,255,235,.45) 46%,rgba(255,90,170,.5) 64%,rgba(255,255,255,.85) 100%);
+            -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            mask-composite:exclude;
+            opacity:.8;mix-blend-mode:screen;transition:opacity .3s;
+        }
+        .afwrap-v::after{
+            content:'';position:absolute;inset:-18px;z-index:2;border-radius:42px;padding:36px;pointer-events:none;
+            background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.62) 48%,rgba(180,255,245,.28) 50%,rgba(255,150,200,.24) 52%,transparent 58%);
+            background-size:280% 100%;background-position:200% 0;
+            -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            mask-composite:exclude;
+            mix-blend-mode:screen;opacity:.6;animation:afSheen 5.5s ease-in-out infinite;
+        }
+        @keyframes afSheen{0%,55%{background-position:200% 0}100%{background-position:-80% 0}}
+        @media(hover:hover) and (pointer:fine){
+            .a3d:hover .aframe{
+                border-color:rgba(255,225,232,.9);
+                -webkit-backdrop-filter:blur(24px) saturate(2.2) brightness(1.14);
+                backdrop-filter:blur(24px) saturate(2.2) brightness(1.14);
+                box-shadow:
+                    inset 0 1.5px 1px rgba(255,255,255,1),
+                    inset 0 -2px 4px rgba(255,210,220,.68),
+                    inset 0 -16px 28px rgba(110,0,22,.52),
+                    inset 0 16px 22px rgba(255,255,255,.18),
+                    inset 8px 0 20px -10px rgba(255,170,188,.68),
+                    inset -8px 0 20px -10px rgba(255,115,145,.6),
+                    0 0 34px rgba(255,60,105,.35),
+                    var(--sh);
+            }
+            .a3d:hover .afglow{opacity:1}
+            .a3d:hover .aframe::before{opacity:.95;transform:translateY(-1px) scale(1.02)}
+            .a3d:hover .aframe::after{opacity:.95}
+            .a3d:hover .afwrap-v::before{opacity:.95}
+            .a3d:hover .afwrap-v::after{opacity:.72}
+        }
+        .video-on .aframe{border-color:rgba(255,205,218,.5)}
+        [data-theme="dark"] .aframe{border-color:rgba(255,205,218,.42)}
         [data-theme="dark"] .aib{border-color:rgba(255,205,218,.22);box-shadow:0 18px 44px -18px rgba(0,0,0,.65);}
         @media(max-width:768px){
-            .aframe{padding:24px;border-radius:36px}
+            .aframe{padding:24px;border-radius:36px;-webkit-backdrop-filter:blur(12px) saturate(1.7) brightness(1.06);backdrop-filter:blur(12px) saturate(1.7) brightness(1.06)}
             .afwrap{inset:-12px}
             .afwrap-v{inset:0}
+            .afwrap-v::before,.afwrap-v::after{border-radius:36px}
+            .afwrap-v::after{inset:-12px;padding:24px}
+            .afglow{inset:-18px;border-radius:44px;filter:blur(16px)}
             .afwrap-h{
                 mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,24 0,30 24,54 32,54 32,0 24,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,24 0,30 24,54 32,54 32,0 24,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,0 8,0 32,24 32,30 8,54 0,54'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,0 8,0 32,24 32,30 8,54 0,54'/%3E%3C/svg%3E");
                 mask-size:100% 100%,32px 54px,32px 54px,32px 54px,32px 54px;
@@ -1156,7 +1204,7 @@
 <!-- CONTENT_START -->
     <section class="hero" id="hero"><div class="glass hero-card"><div class="glass-inner"><div class="hero-label">Portfolio Creativo</div><h1 class="shimmer">Diseño &<br>Desarrollo</h1><p class="hero-text">Experiencias digitales minimalistas que conectan marcas con personas.</p><div class="hbtns"><a href="#projects" class="bm">Ver Proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="#contact" class="bg2">Contactar</a></div><div class="hstats"><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Proyectos</div></div><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Tecnologías</div></div><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Años</div></div></div><button class="disc-btn" id="discBtn" type="button" aria-haspopup="dialog" aria-controls="discModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.2"/><circle cx="12" cy="7.7" r=".7" fill="currentColor" stroke="none"/></svg><span>Cómo se hizo</span></button></div></div><div class="scrl"><span>Scroll</span><div class="scrl-l"></div></div></section>
 
-    <section id="about"><div class="agrid"><div class="aiw rv"><div class="aib"><img class="prof" src="assets/img/profile.jpg" alt="Foto de perfil"></div><span class="afwrap afwrap-h"><span class="afwrap afwrap-v"><span class="aframe"></span></span></span></div><div class="rv rv-d2"><div class="glass acard"><div class="glass-inner"><div class="sl">Sobre Mí</div><h2 class="st shimmer">Pasión por el<br>diseño minimal</h2><p class="atxt">Diseñador y desarrollador enfocado en interfaces limpias y funcionales.</p><div class="tags"><span class="tag">UI/UX</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">GSAP</span><span class="tag">TypeScript</span><span class="tag">Figma</span></div></div></div></div></div></section>
+    <section id="about"><div class="agrid"><div class="aiw rv"><div class="a3d"><span class="afglow" aria-hidden="true"></span><div class="aib"><img class="prof" src="assets/img/profile.jpg" alt="Foto de perfil"></div><span class="afwrap afwrap-h"><span class="afwrap afwrap-v"><span class="aframe"></span></span></span></div></div><div class="rv rv-d2"><div class="glass acard"><div class="glass-inner"><div class="sl">Sobre Mí</div><h2 class="st shimmer">Pasión por el<br>diseño minimal</h2><p class="atxt">Diseñador y desarrollador enfocado en interfaces limpias y funcionales.</p><div class="tags"><span class="tag">UI/UX</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">GSAP</span><span class="tag">TypeScript</span><span class="tag">Figma</span></div></div></div></div></div></section>
 
     <section class="projs" id="projects"><div class="sh rv"><div class="sl">Proyectos</div><h2 class="st shimmer">Trabajos<br>Seleccionados</h2><p class="ss">Tocá un trabajo para verlo en vivo. Los publicados se abren en una pestaña nueva.</p></div>
     <div class="pgrid" id="pgrid">
@@ -1744,6 +1792,33 @@ function genRes(){
     update();
   }
   start();
+})();
+</script>
+
+<script>
+(function(){
+  var box=document.querySelector('.a3d'); if(!box) return;
+  if(window.matchMedia&&(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+  var raf=null,max=4.5;
+  box.addEventListener('pointermove',function(e){
+    if(e.pointerType==='touch') return;
+    var r=box.getBoundingClientRect();
+    var px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+    var py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    if(raf) cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){
+      box.style.setProperty('--ry',((px-.5)*2*max).toFixed(2)+'deg');
+      box.style.setProperty('--rx',((.5-py)*2*max).toFixed(2)+'deg');
+      box.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+      box.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+      box.classList.add('ruby-tilting');
+    });
+  });
+  box.addEventListener('pointerleave',function(){
+    if(raf) cancelAnimationFrame(raf);
+    box.classList.remove('ruby-tilting');
+    ['--rx','--ry','--gx','--gy'].forEach(function(v){box.style.removeProperty(v)});
+  });
 })();
 </script>
 </body>
