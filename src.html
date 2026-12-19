@@ -49,7 +49,7 @@
         [data-theme="dark"]{
             --bg:#0d0d14;--g1:rgba(30,30,50,.6);--g2:rgba(30,30,50,.35);--g3:rgba(40,40,65,.4);--gh:rgba(50,50,75,.5);
             --b1:rgba(255,255,255,.1);--b2:rgba(255,255,255,.07);
-            --t1:#f0f0f5;--t2:#b0b0c0;--t3:#707085;
+            --t1:#f5f5fa;--t2:#c9c9da;--t3:#a2a2b8;
             --sh:0 8px 40px rgba(0,0,0,.3);--it:inset 0 1px 0 rgba(255,255,255,.06);--ib:inset 0 -1px 0 rgba(0,0,0,.15);--ch:0 16px 50px rgba(0,0,0,.4);
             --w1:rgba(220,20,60,.12);--w2:rgba(220,20,60,.09);--w3:rgba(220,20,60,.07);--w4:rgba(220,20,60,.05);--w5:rgba(220,20,60,.03);
             --o1:rgba(220,20,60,.08);--o2:rgba(220,20,60,.06);--ov:rgba(13,13,20,.1);
@@ -85,10 +85,15 @@
         .video-on .ham.open{background:var(--cr)!important}
         .video-on .ri:hover{background:linear-gradient(135deg,var(--cr),var(--crd))!important}
         .video-on .bg2{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.12)!important}
-        [data-theme="dark"].video-on .nav-link{color:rgba(255,255,255,.5)!important}
+        [data-theme="dark"].video-on .nav-link{color:rgba(255,255,255,.82)!important}
         [data-theme="dark"].video-on .nav-link.active,[data-theme="dark"].video-on .nav-link:hover{color:#fff!important}
-        [data-theme="dark"].video-on .glass-inner{background:linear-gradient(135deg,rgba(10,10,20,.18) 0%,rgba(10,10,20,.06) 50%,rgba(10,10,20,.1) 100%)!important;border-color:rgba(255,255,255,.05)!important}
+        [data-theme="dark"].video-on .glass-inner{background:linear-gradient(135deg,rgba(16,16,28,.66) 0%,rgba(16,16,28,.4) 50%,rgba(22,22,38,.5) 100%)!important;border-color:rgba(255,255,255,.14)!important}
         [data-theme="dark"].video-on .topbar.scrolled{background:transparent!important}
+        [data-theme="dark"].video-on .nav-pill{background:rgba(16,16,28,.55)!important;border-color:rgba(255,255,255,.14)!important}
+        [data-theme="dark"].video-on .side-rail{background:rgba(16,16,28,.5)!important;border-color:rgba(255,255,255,.14)!important}
+        [data-theme="dark"].video-on .soc-icon,[data-theme="dark"].video-on .logo-btn{color:#fff!important;background:rgba(16,16,28,.5)!important;border-color:rgba(255,255,255,.14)!important}
+        [data-theme="dark"].video-on .tag{background:rgba(16,16,28,.5)!important;border-color:rgba(255,255,255,.14)!important;color:var(--t2)!important}
+        [data-theme="dark"].video-on .ptag{background:rgba(16,16,28,.62)!important;border-color:rgba(255,255,255,.14)!important}
 
         html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
         img,video{max-width:100%}
@@ -188,7 +193,7 @@
         .rail-link.active::before{display:none}
         [data-theme="dark"] .rail-link.active{background:rgba(50,50,70,.5);color:var(--crb)}
         .video-on .side-rail{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.1)!important}
-        [data-theme="dark"].video-on .rail-link{color:rgba(255,255,255,.5)!important}
+        [data-theme="dark"].video-on .rail-link{color:rgba(255,255,255,.82)!important}
         [data-theme="dark"].video-on .rail-link.active,[data-theme="dark"].video-on .rail-link:hover{color:#fff!important}
 
         /* Mobile: left icon rail moves to the top as a slim horizontal bar (keeps red active button) */
@@ -898,161 +903,15 @@
         /* Hover de enlaces superiores sin sombreado/marca (solo el activo se resalta) */
         html:not([data-theme="dark"]):root .nav-pill .nav-link:hover:not(.active){color:var(--t3)!important}
         html:root[data-theme="dark"] .nav-pill .nav-link:hover:not(.active){color:var(--t3)!important}
-        html:root[data-theme="dark"].video-on .nav-pill .nav-link:hover:not(.active){color:rgba(255,255,255,.5)!important}
+        html:root[data-theme="dark"].video-on .nav-pill .nav-link:hover:not(.active){color:rgba(255,255,255,.95)!important}
 
-        /* ===== Marco de cristal con cortes en V a 45° (puntas hacia adentro) ===== */
-        .aiw{position:relative;isolation:isolate}
-        .a3d{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
-        .a3d.ruby-tilting{transition:transform .12s linear}
-        .aib{border-radius:24px;border:1px solid rgba(255,255,255,.32);box-shadow:0 18px 44px -18px rgba(70,20,35,.45)}
-        .afwrap{position:absolute;inset:-18px;display:block;pointer-events:none}
-        .afwrap-h{z-index:3;
-            mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' viewBox='0 0 44 80'%3E%3Cpolygon fill='%23000' points='0,36 0,44 36,80 44,80 44,0 36,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' viewBox='0 0 44 80'%3E%3Cpolygon fill='%23000' points='0,36 0,44 36,80 44,80 44,0 36,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' viewBox='0 0 44 80'%3E%3Cpolygon fill='%23000' points='0,0 8,0 44,36 44,44 8,80 0,80'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' viewBox='0 0 44 80'%3E%3Cpolygon fill='%23000' points='0,0 8,0 44,36 44,44 8,80 0,80'/%3E%3C/svg%3E");
-            mask-size:100% 100%,44px 80px,44px 80px,44px 80px,44px 80px;
-            mask-repeat:no-repeat;
-            mask-position:0 0,0 calc(33.333% - 13.333px),0 calc(66.666% + 13.333px),100% calc(33.333% - 13.333px),100% calc(66.666% + 13.333px);
-            mask-composite:exclude;
-            mask-mode:alpha;
-            -webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' viewBox='0 0 44 80'%3E%3Cpolygon fill='%23000' points='0,36 0,44 36,80 44,80 44,0 36,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' viewBox='0 0 44 80'%3E%3Cpolygon fill='%23000' points='0,36 0,44 36,80 44,80 44,0 36,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' viewBox='0 0 44 80'%3E%3Cpolygon fill='%23000' points='0,0 8,0 44,36 44,44 8,80 0,80'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' viewBox='0 0 44 80'%3E%3Cpolygon fill='%23000' points='0,0 8,0 44,36 44,44 8,80 0,80'/%3E%3C/svg%3E");
-            -webkit-mask-size:100% 100%,44px 80px,44px 80px,44px 80px,44px 80px;
-            -webkit-mask-repeat:no-repeat;
-            -webkit-mask-position:0 0,0 calc(33.333% - 13.333px),0 calc(66.666% + 13.333px),100% calc(33.333% - 13.333px),100% calc(66.666% + 13.333px);
-            -webkit-mask-composite:xor;
-        }
-        .afwrap-v{inset:0;
-            mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cpolygon fill='%23000' points='36,0 44,0 80,36 80,44 0,44 0,36'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cpolygon fill='%23000' points='36,0 44,0 80,36 80,44 0,44 0,36'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cpolygon fill='%23000' points='0,0 80,0 80,8 44,44 36,44 0,8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cpolygon fill='%23000' points='0,0 80,0 80,8 44,44 36,44 0,8'/%3E%3C/svg%3E");
-            mask-size:100% 100%,80px 44px,80px 44px,80px 44px,80px 44px;
-            mask-repeat:no-repeat;
-            mask-position:0 0,calc(33.333% - 13.333px) 0,calc(66.666% + 13.333px) 0,calc(33.333% - 13.333px) 100%,calc(66.666% + 13.333px) 100%;
-            mask-composite:exclude;
-            mask-mode:alpha;
-            -webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cpolygon fill='%23000' points='36,0 44,0 80,36 80,44 0,44 0,36'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cpolygon fill='%23000' points='36,0 44,0 80,36 80,44 0,44 0,36'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cpolygon fill='%23000' points='0,0 80,0 80,8 44,44 36,44 0,8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cpolygon fill='%23000' points='0,0 80,0 80,8 44,44 36,44 0,8'/%3E%3C/svg%3E");
-            -webkit-mask-size:100% 100%,80px 44px,80px 44px,80px 44px,80px 44px;
-            -webkit-mask-repeat:no-repeat;
-            -webkit-mask-position:0 0,calc(33.333% - 13.333px) 0,calc(66.666% + 13.333px) 0,calc(33.333% - 13.333px) 100%,calc(66.666% + 13.333px) 100%;
-            -webkit-mask-composite:xor;
-        }
-        .afglow{
-            position:absolute;inset:-30px;z-index:-1;border-radius:54px;pointer-events:none;
-            background:
-                radial-gradient(60% 55% at 50% 100%,rgba(255,40,85,.48),transparent 70%),
-                radial-gradient(55% 50% at 50% 0%,rgba(255,120,145,.4),transparent 70%);
-            filter:blur(22px);opacity:.8;animation:afBreathe 6s ease-in-out infinite;
-        }
-        @keyframes afBreathe{0%,100%{opacity:.62;transform:scale(.98)}50%{opacity:.95;transform:scale(1.03)}}
-        .aframe{
-            position:absolute;display:block;inset:0;z-index:0;pointer-events:none;border-radius:42px;
-            padding:36px;
-            border:1px solid rgba(255,255,255,.62);
-            background:
-                radial-gradient(120% 150% at var(--gx,30%) var(--gy,8%),rgba(255,255,255,.5) 0%,rgba(255,225,232,.18) 15%,rgba(255,255,255,0) 38%),
-                linear-gradient(155deg,
-                    rgba(255,255,255,.30) 0%,
-                    rgba(255,240,244,.10) 34%,
-                    rgba(255,175,195,.14) 56%,
-                    rgba(220,25,65,.24) 80%,
-                    rgba(140,10,35,.32) 100%);
-            -webkit-backdrop-filter:blur(24px) saturate(2) brightness(1.08);
-            backdrop-filter:blur(24px) saturate(2) brightness(1.08);
-            box-shadow:
-                inset 0 1.5px 1px rgba(255,255,255,.95),
-                inset 0 -2px 4px rgba(255,200,212,.6),
-                inset 0 -14px 26px rgba(80,0,18,.45),
-                inset 0 14px 18px rgba(255,255,255,.14),
-                inset 8px 0 18px -10px rgba(255,150,170,.55),
-                inset -8px 0 18px -10px rgba(255,100,130,.5),
-                var(--sh);
-            transition:box-shadow .35s ease,border-color .35s ease,filter .35s ease,background .35s ease;
-            -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-            -webkit-mask-composite:xor;
-            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-            mask-composite:exclude;
-        }
-        .aframe::before{
-            content:'';position:absolute;left:5%;right:5%;top:2px;height:46%;border-radius:50% 50% 40% 40%/80% 80% 24% 24%;
-            background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.24) 38%,rgba(255,255,255,0) 100%);
-            opacity:.78;pointer-events:none;z-index:1;mix-blend-mode:screen;filter:blur(.3px);
-            transition:opacity .3s,transform .3s;
-        }
-        .aframe::after{
-            content:'';position:absolute;left:8%;right:8%;bottom:2px;height:42%;border-radius:50%;
-            background:radial-gradient(ellipse at 50% 100%,rgba(255,200,212,.68),rgba(255,60,100,.34) 45%,transparent 75%);
-            filter:blur(4px);opacity:.85;pointer-events:none;z-index:1;mix-blend-mode:screen;
-            transition:opacity .3s;
-        }
-        .afwrap-v::before{
-            content:'';position:absolute;inset:0;z-index:4;border-radius:42px;padding:2px;pointer-events:none;
-            background:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,120,150,.4) 22%,rgba(140,255,235,.45) 46%,rgba(255,90,170,.5) 64%,rgba(255,255,255,.85) 100%);
-            -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-            -webkit-mask-composite:xor;
-            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-            mask-composite:exclude;
-            opacity:.8;mix-blend-mode:screen;transition:opacity .3s;
-        }
-        .afwrap-v::after{
-            content:'';position:absolute;inset:-18px;z-index:2;border-radius:42px;padding:36px;pointer-events:none;
-            background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.62) 48%,rgba(180,255,245,.28) 50%,rgba(255,150,200,.24) 52%,transparent 58%);
-            background-size:280% 100%;background-position:200% 0;
-            -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-            -webkit-mask-composite:xor;
-            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-            mask-composite:exclude;
-            mix-blend-mode:screen;opacity:.6;animation:afSheen 5.5s ease-in-out infinite;
-        }
-        @keyframes afSheen{0%,55%{background-position:200% 0}100%{background-position:-80% 0}}
-        @media(hover:hover) and (pointer:fine){
-            .a3d:hover .aframe{
-                border-color:rgba(255,225,232,.9);
-                -webkit-backdrop-filter:blur(24px) saturate(2.2) brightness(1.14);
-                backdrop-filter:blur(24px) saturate(2.2) brightness(1.14);
-                box-shadow:
-                    inset 0 1.5px 1px rgba(255,255,255,1),
-                    inset 0 -2px 4px rgba(255,210,220,.68),
-                    inset 0 -16px 28px rgba(110,0,22,.52),
-                    inset 0 16px 22px rgba(255,255,255,.18),
-                    inset 8px 0 20px -10px rgba(255,170,188,.68),
-                    inset -8px 0 20px -10px rgba(255,115,145,.6),
-                    0 0 34px rgba(255,60,105,.35),
-                    var(--sh);
-            }
-            .a3d:hover .afglow{opacity:1}
-            .a3d:hover .aframe::before{opacity:.95;transform:translateY(-1px) scale(1.02)}
-            .a3d:hover .aframe::after{opacity:.95}
-            .a3d:hover .afwrap-v::before{opacity:.95}
-            .a3d:hover .afwrap-v::after{opacity:.72}
-        }
-        .video-on .aframe{border-color:rgba(255,205,218,.5)}
-        [data-theme="dark"] .aframe{border-color:rgba(255,205,218,.42)}
-        [data-theme="dark"] .aib{border-color:rgba(255,205,218,.22);box-shadow:0 18px 44px -18px rgba(0,0,0,.65);}
-        @media(max-width:768px){
-            .aframe{padding:24px;border-radius:36px;-webkit-backdrop-filter:blur(12px) saturate(1.7) brightness(1.06);backdrop-filter:blur(12px) saturate(1.7) brightness(1.06)}
-            .afwrap{inset:-12px}
-            .afwrap-v{inset:0}
-            .afwrap-v::before,.afwrap-v::after{border-radius:36px}
-            .afwrap-v::after{inset:-12px;padding:24px}
-            .afglow{inset:-18px;border-radius:44px;filter:blur(16px)}
-            .afwrap-h{
-                mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,24 0,30 24,54 32,54 32,0 24,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,24 0,30 24,54 32,54 32,0 24,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,0 8,0 32,24 32,30 8,54 0,54'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,0 8,0 32,24 32,30 8,54 0,54'/%3E%3C/svg%3E");
-                mask-size:100% 100%,32px 54px,32px 54px,32px 54px,32px 54px;
-                mask-repeat:no-repeat;
-                mask-position:0 0,0 calc(33.333% - 9px),0 calc(66.666% + 9px),100% calc(33.333% - 9px),100% calc(66.666% + 9px);
-                -webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,24 0,30 24,54 32,54 32,0 24,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,24 0,30 24,54 32,54 32,0 24,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,0 8,0 32,24 32,30 8,54 0,54'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='54' viewBox='0 0 32 54'%3E%3Cpolygon fill='%23000' points='0,0 8,0 32,24 32,30 8,54 0,54'/%3E%3C/svg%3E");
-                -webkit-mask-size:100% 100%,32px 54px,32px 54px,32px 54px,32px 54px;
-                -webkit-mask-repeat:no-repeat;
-                -webkit-mask-position:0 0,0 calc(33.333% - 9px),0 calc(66.666% + 9px),100% calc(33.333% - 9px),100% calc(66.666% + 9px);
-            }
-            .afwrap-v{
-                mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='32' viewBox='0 0 54 32'%3E%3Cpolygon fill='%23000' points='24,0 30,0 54,24 54,32 0,32 0,24'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='32' viewBox='0 0 54 32'%3E%3Cpolygon fill='%23000' points='24,0 30,0 54,24 54,32 0,32 0,24'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='32' viewBox='0 0 54 32'%3E%3Cpolygon fill='%23000' points='0,0 54,0 54,8 30,32 24,32 0,8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='32' viewBox='0 0 54 32'%3E%3Cpolygon fill='%23000' points='0,0 54,0 54,8 30,32 24,32 0,8'/%3E%3C/svg%3E");
-                mask-size:100% 100%,54px 32px,54px 32px,54px 32px,54px 32px;
-                mask-repeat:no-repeat;
-                mask-position:0 0,calc(33.333% - 9px) 0,calc(66.666% + 9px) 0,calc(33.333% - 9px) 100%,calc(66.666% + 9px) 100%;
-                -webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='32' viewBox='0 0 54 32'%3E%3Cpolygon fill='%23000' points='24,0 30,0 54,24 54,32 0,32 0,24'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='32' viewBox='0 0 54 32'%3E%3Cpolygon fill='%23000' points='24,0 30,0 54,24 54,32 0,32 0,24'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='32' viewBox='0 0 54 32'%3E%3Cpolygon fill='%23000' points='0,0 54,0 54,8 30,32 24,32 0,8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='32' viewBox='0 0 54 32'%3E%3Cpolygon fill='%23000' points='0,0 54,0 54,8 30,32 24,32 0,8'/%3E%3C/svg%3E");
-                -webkit-mask-size:100% 100%,54px 32px,54px 32px,54px 32px,54px 32px;
-                -webkit-mask-repeat:no-repeat;
-                -webkit-mask-position:0 0,calc(33.333% - 9px) 0,calc(66.666% + 9px) 0,calc(33.333% - 9px) 100%,calc(66.666% + 9px) 100%;
-            }
-        }
 
+        .vlight{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,14,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:all .35s}
+        .vlight.show{opacity:1;visibility:visible}
+        .vlight-vid{max-width:min(92vw,1100px);max-height:82vh;width:auto;height:auto;border-radius:18px;background:#000;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 80px rgba(0,0,0,.6);transform:scale(.94);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+        .vlight.show .vlight-vid{transform:scale(1)}
+        .vlight-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(30,30,45,.7);color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:all .3s}
+        .vlight-close:hover{background:var(--cr);border-color:var(--cr)}
     </style>
 </head>
 <body>
@@ -1076,7 +935,7 @@
 <div class="scroll-progress" id="scrollProgress"></div>
 <div class="cursor-glow" id="cursorGlow"></div>
 <div class="bg-orb bg-orb-1"></div><div class="bg-orb bg-orb-2"></div>
-<div class="video-bg" id="videoBg"><video id="bgVideo" loop muted playsinline></video><div class="vol" id="vol"></div></div>
+<div class="video-bg" id="videoBg"><video id="bgVideo" loop muted playsinline preload="none" disablepictureinpicture></video><div class="vol" id="vol"></div></div>
 <div class="bg-fixed" id="bgWaves">
     <svg class="bg-wave bg-wave-5" viewBox="0 0 2400 320" preserveAspectRatio="none"><path d="M0,224C200,180,400,280,600,240C800,200,1000,140,1200,180C1400,220,1600,280,1800,240C2000,200,2200,160,2400,200L2400,320L0,320Z" fill="var(--w5)"/></svg>
     <svg class="bg-wave bg-wave-4" viewBox="0 0 2400 320" preserveAspectRatio="none"><path d="M0,256C150,220,350,280,550,250C750,220,950,170,1150,200C1350,230,1550,290,1750,260C1950,230,2150,180,2400,220L2400,320L0,320Z" fill="var(--w4)"/></svg>
@@ -1204,14 +1063,14 @@
 <!-- CONTENT_START -->
     <section class="hero" id="hero"><div class="glass hero-card"><div class="glass-inner"><div class="hero-label">Portfolio Creativo</div><h1 class="shimmer">Diseño &<br>Desarrollo</h1><p class="hero-text">Experiencias digitales minimalistas que conectan marcas con personas.</p><div class="hbtns"><a href="#projects" class="bm">Ver Proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="#contact" class="bg2">Contactar</a></div><div class="hstats"><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Proyectos</div></div><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Tecnologías</div></div><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Años</div></div></div><button class="disc-btn" id="discBtn" type="button" aria-haspopup="dialog" aria-controls="discModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.2"/><circle cx="12" cy="7.7" r=".7" fill="currentColor" stroke="none"/></svg><span>Cómo se hizo</span></button></div></div><div class="scrl"><span>Scroll</span><div class="scrl-l"></div></div></section>
 
-    <section id="about"><div class="agrid"><div class="aiw rv"><div class="a3d"><span class="afglow" aria-hidden="true"></span><div class="aib"><img class="prof" src="assets/img/profile.jpg" alt="Foto de perfil"></div><span class="afwrap afwrap-h"><span class="afwrap afwrap-v"><span class="aframe"></span></span></span></div></div><div class="rv rv-d2"><div class="glass acard"><div class="glass-inner"><div class="sl">Sobre Mí</div><h2 class="st shimmer">Pasión por el<br>diseño minimal</h2><p class="atxt">Diseñador y desarrollador enfocado en interfaces limpias y funcionales.</p><div class="tags"><span class="tag">UI/UX</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">GSAP</span><span class="tag">TypeScript</span><span class="tag">Figma</span></div></div></div></div></div></section>
+    <section id="about"><div class="agrid"><div class="aiw rv"><div class="aib"><img class="prof" src="assets/img/profile.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Foto de perfil"></div></div><div class="rv rv-d2"><div class="glass acard"><div class="glass-inner"><div class="sl">Sobre Mí</div><h2 class="st shimmer">Pasión por el<br>diseño minimal</h2><p class="atxt">Diseñador y desarrollador enfocado en interfaces limpias y funcionales.</p><div class="tags"><span class="tag">UI/UX</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">GSAP</span><span class="tag">TypeScript</span><span class="tag">Figma</span></div></div></div></div></div></section>
 
     <section class="projs" id="projects"><div class="sh rv"><div class="sl">Proyectos</div><h2 class="st shimmer">Trabajos<br>Seleccionados</h2><p class="ss">Tocá un trabajo para verlo en vivo. Los publicados se abren en una pestaña nueva.</p></div>
     <div class="pgrid" id="pgrid">
         <div class="glass pcard rv rv-d1" data-url="https://oxcy137.github.io/barberia-web/" data-pass="uxfolio2026" data-p="planb">
             <div class="glass-inner">
                 <div class="pprev" data-open="planb">
-                    <div class="pthumb" style="background-image:url('assets/img/planb.jpg'),radial-gradient(circle at 30% 40%,rgba(130,140,200,.2),transparent 60%)"></div>
+                    <div class="pthumb" data-bg="assets/img/planb.webp" style="background-image:radial-gradient(circle at 30% 40%,rgba(130,140,200,.2),transparent 60%)"></div>
                     <div class="ptags"><span class="ptag">React</span><span class="ptag">Three.js</span><span class="ptag">GSAP</span></div>
                     <span class="pnum">01</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1230,7 +1089,7 @@
         <div class="glass pcard rv rv-d2" data-url="https://oxcy137.github.io/zenflow/" data-pass="uxfolio2026" data-p="zenflow">
             <div class="glass-inner">
                 <div class="pprev" data-open="zenflow">
-                    <div class="pthumb" style="background-image:url('assets/img/zenflow.jpg'),radial-gradient(circle at 70% 30%,rgba(130,140,200,.18),transparent 60%)"></div>
+                    <div class="pthumb" data-bg="assets/img/zenflow.webp" style="background-image:radial-gradient(circle at 70% 30%,rgba(130,140,200,.18),transparent 60%)"></div>
                     <div class="ptags"><span class="ptag">React</span><span class="ptag">Animación</span></div>
                     <span class="pnum">02</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1249,7 +1108,7 @@
         <div class="glass pcard rv rv-d3" data-url="https://oxcy137.github.io/geardx/" data-pass="uxfolio2026" data-p="geardx">
             <div class="glass-inner">
                 <div class="pprev" data-open="geardx">
-                    <div class="pthumb" style="background-image:url('assets/img/geardx.jpg'),radial-gradient(circle at 40% 60%,rgba(130,140,200,.16),transparent 55%)"></div>
+                    <div class="pthumb" data-bg="assets/img/geardx.webp" style="background-image:radial-gradient(circle at 40% 60%,rgba(130,140,200,.16),transparent 55%)"></div>
                     <div class="ptags"><span class="ptag">React</span><span class="ptag">Three.js</span><span class="ptag">CRUD</span></div>
                     <span class="pnum">03</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1268,7 +1127,7 @@
         <div class="glass pcard rv rv-d1" data-url="https://oxcy137.github.io/inkflow/" data-pass="uxfolio2026" data-p="inkflow">
             <div class="glass-inner">
                 <div class="pprev" data-open="inkflow">
-                    <div class="pthumb" style="background-image:url('assets/img/inkflow.jpg'),radial-gradient(circle at 60% 35%,rgba(130,140,200,.17),transparent 60%)"></div>
+                    <div class="pthumb" data-bg="assets/img/inkflow.webp" style="background-image:radial-gradient(circle at 60% 35%,rgba(130,140,200,.17),transparent 60%)"></div>
                     <div class="ptags"><span class="ptag">Django</span><span class="ptag">React</span><span class="ptag">Full Stack</span></div>
                     <span class="pnum">04</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1287,7 +1146,7 @@
         <div class="glass pcard rv rv-d2" data-p="scanner">
             <div class="glass-inner">
                 <div class="pprev" data-open="scanner">
-                    <div class="pthumb" style="background-image:url('assets/img/scanner.jpg'),radial-gradient(circle at 35% 50%,rgba(130,140,200,.15),transparent 60%)"></div>
+                    <div class="pthumb" data-bg="assets/img/scanner.webp" style="background-image:radial-gradient(circle at 35% 50%,rgba(130,140,200,.15),transparent 60%)"></div>
                     <div class="ptags"><span class="ptag">FastAPI</span><span class="ptag">React Native</span></div>
                     <span class="pnum">05</span><span class="psoon"><i></i>Próximamente</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1306,7 +1165,7 @@
         <div class="glass pcard rv rv-d1" data-p="gotham" data-url="https://oxcy137.github.io/gotham-os/" data-pass="uxfolio2026">
             <div class="glass-inner">
                 <div class="pprev" data-open="gotham">
-                    <div class="pthumb" style="background-image:url('assets/img/gotham.jpg'),radial-gradient(circle at 45% 40%,rgba(130,140,200,.16),transparent 60%)"></div>
+                    <div class="pthumb" data-bg="assets/img/gotham.webp" style="background-image:radial-gradient(circle at 45% 40%,rgba(130,140,200,.16),transparent 60%)"></div>
                     <div class="ptags"><span class="ptag">HTML</span><span class="ptag">Concepto</span></div>
                     <span class="pnum">06</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1325,7 +1184,7 @@
         <div class="glass pcard rv rv-d2" data-p="lumi">
             <div class="glass-inner">
                 <div class="pprev" data-open="lumi">
-                    <div class="pthumb" style="background-image:url('assets/img/lumi.jpg'),radial-gradient(circle at 55% 45%,rgba(130,140,200,.16),transparent 60%)"></div>
+                    <div class="pthumb" data-bg="assets/img/lumi.webp" style="background-image:radial-gradient(circle at 55% 45%,rgba(130,140,200,.16),transparent 60%)"></div>
                     <div class="ptags"><span class="ptag">Godot</span><span class="ptag">3D</span></div>
                     <span class="pnum">07</span><span class="psoon"><i></i>Próximamente</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1344,7 +1203,7 @@
         <div class="glass pcard rv rv-d3" data-p="marmol" data-url="https://oxcy137.github.io/materia/" data-pass="uxfolio2026">
             <div class="glass-inner">
                 <div class="pprev" data-open="marmol">
-                    <div class="pthumb" style="background-image:url('assets/img/marmol.jpg'),radial-gradient(circle at 30% 60%,rgba(130,140,200,.19),transparent 55%)"></div>
+                    <div class="pthumb" data-bg="assets/img/marmol.webp" style="background-image:radial-gradient(circle at 30% 60%,rgba(130,140,200,.19),transparent 55%)"></div>
                     <div class="ptags"><span class="ptag">Next.js</span><span class="ptag">Three.js</span><span class="ptag">3D</span></div>
                     <span class="pnum">08</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1364,7 +1223,7 @@
         <div class="glass pcard rv rv-d1" data-p="axiom" data-url="https://oxcy137.github.io/axiom/" data-pass="uxfolio2026">
             <div class="glass-inner">
                 <div class="pprev" data-open="axiom">
-                    <div class="pthumb" style="background-image:url('assets/img/axiom.jpg')"></div>
+                    <div class="pthumb" data-bg="assets/img/axiom.webp"></div>
                     <div class="ptags"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">JS</span></div>
                     <span class="pnum">09</span>
                     <div class="pplay"><div class="pplay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
@@ -1387,6 +1246,7 @@
         <section class="svcs" id="process"><div class="sh rv"><div class="sl">Proceso</div><h2 class="st shimmer">Cómo Trabajo</h2><p class="ss">De la idea al lanzamiento: un método claro para que cada proyecto llegue perfecto.</p></div><div class="sgrid"><div class="glass scard rv rv-d1"><div class="glass-inner"><div class="sicon snum">01</div><h3 class="sname shimmer-r">Escuchar</h3><p class="sdesc">Definimos objetivos, público y qué hace único a tu proyecto.</p></div></div><div class="glass scard rv rv-d2"><div class="glass-inner"><div class="sicon snum">02</div><h3 class="sname shimmer-r">Diseñar</h3><p class="sdesc">Exploración visual, identidad y prototipos que se sienten premium.</p></div></div><div class="glass scard rv rv-d3"><div class="glass-inner"><div class="sicon snum">03</div><h3 class="sname shimmer-r">Desarrollar</h3><p class="sdesc">Interfaces limpias y aplicaciones robustas, pixel por pixel.</p></div></div><div class="glass scard rv rv-d1"><div class="glass-inner"><div class="sicon snum">04</div><h3 class="sname shimmer-r">Lanzar</h3><p class="sdesc">Deploy, pulido fino y soporte para que siga creciendo.</p></div></div></div></section>
 
     <section class="ctcs" id="contact"><div class="sh rv"><div class="sl">Contacto</div><h2 class="st shimmer">Tu proyecto</h2></div><div class="cgrid"><div class="glass cinf rv rv-d1"><div class="glass-inner"><div><h3 class="cit shimmer-r">Conectemos</h3><p class="citx">¿Proyecto en mente? Creemos algo increíble.</p><div class="cdets"><div class="cdet"><div class="cdic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.9 13.6c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.3-1.1-2.5-1.3-4.1-4.2-4.2-4.4-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.2c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1.1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.4.1.2.1.8-.1 1.3z"/></svg></div><div><h4>WhatsApp</h4><a href="https://wa.me/543516196111" target="_blank" rel="noopener">+54 351 619-6111</a></div></div><div class="cdet"><div class="cdic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Ubicación</h4><p>Argentina</p></div></div></div></div><div></div></div></div><div class="glass cfrm rv rv-d2"><div class="glass-inner"><form class="fgrid" id="cform" onsubmit="return false"><div class="f2c"><div class="field"><label>Nombre</label><input placeholder="Tu nombre" required></div><div class="field"><label>Email</label><input type="email" placeholder="tu@email.com" required></div></div><div class="field"><label>Tipo</label><select required><option value="" disabled selected>Selecciona</option><option>Web</option><option>Branding</option><option>App</option><option>3D</option><option>Otro</option></select></div><div class="field"><label>Mensaje</label><textarea placeholder="Tu proyecto..." required></textarea></div><button type="submit" class="sendbtn" id="sendBtn">Enviar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></form></div></div></div></section>
+
 
 <!-- CONTENT_END -->
 </div>
@@ -1442,15 +1302,20 @@ async function go(){
     }
 }
 // Portfolio público: entrar SIN contraseña (se descifra solo). Cada proyecto protegido conserva su propio data-pass.
+// Cache del HTML descifrado en sessionStorage para evitar PBKDF2 en recargas.
 (async function(){
-    const html=await tryPass('uxfolio2026');
+    const CKEY='pf_'+PAYLOAD.iv;
+    let html=null;
+    try{html=sessionStorage.getItem(CKEY)}catch(e){}
+    if(!html){html=await tryPass('uxfolio2026');if(html){try{sessionStorage.setItem(CKEY,html)}catch(e){}}}
     if(html!==null){
         const agate=document.getElementById('agate');
         if(agate)agate.classList.add('hide');
-        document.getElementById('mainPage').innerHTML=html;
+        const page=document.getElementById('mainPage');
+        page.innerHTML=html;
         const pl=document.getElementById('preloader');
         if(pl)pl.style.display='none';
-        init();
+        requestAnimationFrame(()=>requestAnimationFrame(init));
     }
 })();
 
@@ -1461,17 +1326,26 @@ const page=$('#mainPage');
 // Form
 $('#cform').addEventListener('submit',e=>{e.preventDefault();const b=$('#sendBtn'),o=b.innerHTML,f=$('#cform').elements,n=f[0].value.trim(),em=f[1].value.trim(),tp=f[2].value,m=f[3].value.trim();b.innerHTML='✓ Abriendo WhatsApp';b.disabled=true;const ln=['Hola! Soy '+(n||'…')];if(em)ln.push('Email: '+em);if(tp)ln.push('Proyecto: '+tp);if(m)ln.push(m);window.open('https://wa.me/543516196111?text='+encodeURIComponent(ln.join('\n')),'_blank');toast('¡Te llevo a WhatsApp!');setTimeout(()=>{b.innerHTML=o;b.disabled=false;$('#cform').reset()},2500)});
 
-// Scroll
-page.addEventListener('scroll',()=>{
+// Scroll (cacheado + rAF throttle)
+const spEl=$('#scrollProgress'),tbEl=$('#topbar'),bttEl=$('#btt'),npEl=$('#navPill');
+const secEls=$$('section[id]'),linkEls=$$('.nav-link,.rail-link');
+let _sTick=false;
+function onPageScroll(){
+    const top=page.scrollTop;
     const h=page.scrollHeight-page.clientHeight;
-    $('#scrollProgress').style.width=(h>0?(page.scrollTop/h)*100:0)+'%';
-    $('#topbar').classList.toggle('scrolled',page.scrollTop>50);
-    $('#btt').classList.toggle('show',page.scrollTop>500);
+    spEl.style.width=(h>0?(top/h)*100:0)+'%';
+    tbEl.classList.toggle('scrolled',top>50);
+    bttEl.classList.toggle('show',top>500);
     let cur='hero';
-    $$('section[id]').forEach(s=>{if(page.scrollTop>=s.offsetTop-300)cur=s.id});
-    $$('.nav-link,.rail-link').forEach(l=>l.classList.toggle('active',l.dataset.s===cur));
-    const np=$('#navPill'),act=np?.querySelector('.nav-link.active');
-    if(act&&np.scrollWidth>np.clientWidth){const r=act.getBoundingClientRect(),pr=np.getBoundingClientRect();if(r.left<pr.left+6||r.right>pr.right-6){np.scrollLeft+=(r.left-pr.left)-(pr.width-r.width)/2}}
+    for(let i=0;i<secEls.length;i++){if(top>=secEls[i].offsetTop-300)cur=secEls[i].id}
+    for(let i=0;i<linkEls.length;i++)linkEls[i].classList.toggle('active',linkEls[i].dataset.s===cur);
+}
+page.addEventListener('scroll',()=>{
+    if(_sTick)return;_sTick=true;
+    requestAnimationFrame(()=>{_sTick=false;onPageScroll();
+        const act=npEl?.querySelector('.nav-link.active');
+        if(act&&npEl.scrollWidth>npEl.clientWidth){const r=act.getBoundingClientRect(),pr=npEl.getBoundingClientRect();if(r.left<pr.left+6||r.right>pr.right-6){npEl.scrollLeft+=(r.left-pr.left)-(pr.width-r.width)/2}}
+    });
 },{passive:true});
 
 $('#btt').addEventListener('click',()=>page.scrollTo({top:0,behavior:'smooth'}));
@@ -1487,11 +1361,15 @@ let mO=false;
 function setM(v){mO=typeof v==='boolean'?v:!mO;rw.classList.toggle('open',mO);hb.classList.toggle('open',mO);mb.classList.toggle('show',mO)}
 hb.addEventListener('click',e=>{e.stopPropagation();setM()});
 mb.addEventListener('click',()=>setM(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){setM(false);$('#quizModal').classList.remove('show');closeP();closeDisc()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setM(false);$('#quizModal').classList.remove('show');closeP();closeDisc();closeVL()}});
 
 // Reveal
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1,rootMargin:'0px 0px -30px 0px',root:page});
 $$('.rv').forEach(el=>obs.observe(el));
+
+// Lazy-load de thumbnails (imágenes solo al acercarse al viewport)
+const bgObs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.dataset.bg&&!el.dataset.bgLoad){const base=el.style.backgroundImage;el.style.backgroundImage=`url('${el.dataset.bg}')`+(base&&base!=='none'?','+base:'');el.dataset.bgLoad='1'}bgObs.unobserve(el)})},{root:page,rootMargin:'300px 0px'});
+$$('.pthumb[data-bg]').forEach(el=>bgObs.observe(el));
 
 // Counters
 let counted=false;
@@ -1582,7 +1460,8 @@ function removeBg(){
 new MutationObserver(()=>{if(vb.classList.contains('on'))uO()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
 uO();
-initDn();
+const _idle=window.requestIdleCallback||function(cb){return setTimeout(cb,1500)};
+_idle(()=>initDn(),{timeout:2500});
 
 
 // ═══ PROJECT DETAILS (open real work) ═══
@@ -1672,6 +1551,38 @@ $$('.pcard').forEach(card=>{
     card.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openP(id)));
 });
 
+// Lightbox de video del proyecto (click en preview = agrandar y reproducir)
+let _vl=null,_vlv=null;
+function ensureVL(){
+    if(_vl)return;
+    _vl=document.createElement('div');_vl.className='vlight';_vl.id='vlight';
+    _vl.innerHTML='<button class="vlight-close" aria-label="Cerrar">✕</button><video class="vlight-vid" controls playsinline loop></video>';
+    document.body.appendChild(_vl);
+    _vlv=_vl.querySelector('.vlight-vid');
+    _vl.querySelector('.vlight-close').addEventListener('click',closeVL);
+    _vl.addEventListener('click',e=>{if(e.target===_vl)closeVL()});
+}
+function closeVL(){
+    if(!_vl||!_vl.classList.contains('show'))return;
+    _vl.classList.remove('show');
+    try{_vlv.pause();_vlv.removeAttribute('src');_vlv.load()}catch(e){}
+}
+function openVL(src){
+    ensureVL();
+    _vlv.src=src;_vlv.muted=false;
+    _vl.classList.add('show');
+    const p=_vlv.play();
+    if(p&&p.catch)p.catch(()=>{_vlv.muted=true;_vlv.play().catch(()=>{})});
+}
+document.addEventListener('click',e=>{
+    const prev=e.target.closest?e.target.closest('.pprev'):null;
+    if(!prev||e.target.closest('.pvid-up'))return;
+    const card=prev.closest('.pcard');
+    if(!card||card.dataset.hasvid!=='1')return;
+    e.preventDefault();e.stopPropagation();
+    openVL('assets/video/proj-'+card.dataset.p+'.mp4');
+},true);
+
 // Quiz
 const qm=$('#quizModal'),qb=$('#quizBar');
 let qa={};
@@ -1708,9 +1619,9 @@ function genRes(){
       if(card.dataset.vidInit) return; card.dataset.vidInit='1';
       var id=card.dataset.p, prev=card.querySelector('.pprev'); if(!id||!prev) return;
       var v=document.createElement('video');
-      v.className='pvid'; v.muted=true; v.loop=true; v.autoplay=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.preload='metadata';
+      v.className='pvid'; v.muted=true; v.loop=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.preload='metadata';
       v.src='assets/video/proj-'+id+'.mp4';
-      v.addEventListener('loadeddata',function(){v.classList.add('ready'); v.play().catch(function(){});});
+      v.addEventListener('loadeddata',function(){v.classList.add('ready'); card.dataset.hasvid='1';});
       v.addEventListener('error',function(){v.style.display='none';});
       prev.insertBefore(v,prev.firstChild);
       var up=document.createElement('label'); up.className='pvid-up'; up.title='Subir/cambiar video del proyecto';
@@ -1723,25 +1634,14 @@ function genRes(){
         fetch('/__savevid?id='+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:f})
           .then(function(r){return r.json();})
           .then(function(j){
-            if(j&&j.ok){ v.style.display=''; v.src='assets/video/proj-'+id+'.mp4?t='+Date.now(); v.load(); v.classList.add('ready'); try{v.play();}catch(_){} up.classList.add('done'); }
+            if(j&&j.ok){ v.style.display=''; v.src='assets/video/proj-'+id+'.mp4?t='+Date.now(); v.load(); v.classList.add('ready'); card.dataset.hasvid='1'; up.classList.add('done'); }
             else { alert('No se pudo guardar el video.'); }
           })
           .catch(function(){ alert('No se pudo guardar el video.'); })
           .then(function(){ up.classList.remove('loading'); inp.value=''; });
       });
       prev.appendChild(up);
-      card.addEventListener('mouseenter',function(){v.play().catch(function(){});});
-      card.addEventListener('mouseleave',function(){try{v.pause();}catch(_){}});
     });
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){
-          var v=e.target.querySelector('.pvid'); if(!v||!v.classList.contains('ready')) return;
-          if(e.isIntersecting){v.play().catch(function(){});} else {try{v.pause();}catch(_){}}
-        });
-      },{threshold:.4});
-      document.querySelectorAll('.pcard').forEach(function(c){io.observe(c);});
-    }
   }
   function boot(){
     init();
@@ -1795,31 +1695,5 @@ function genRes(){
 })();
 </script>
 
-<script>
-(function(){
-  var box=document.querySelector('.a3d'); if(!box) return;
-  if(window.matchMedia&&(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
-  var raf=null,max=4.5;
-  box.addEventListener('pointermove',function(e){
-    if(e.pointerType==='touch') return;
-    var r=box.getBoundingClientRect();
-    var px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
-    var py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
-    if(raf) cancelAnimationFrame(raf);
-    raf=requestAnimationFrame(function(){
-      box.style.setProperty('--ry',((px-.5)*2*max).toFixed(2)+'deg');
-      box.style.setProperty('--rx',((.5-py)*2*max).toFixed(2)+'deg');
-      box.style.setProperty('--gx',(px*100).toFixed(1)+'%');
-      box.style.setProperty('--gy',(py*100).toFixed(1)+'%');
-      box.classList.add('ruby-tilting');
-    });
-  });
-  box.addEventListener('pointerleave',function(){
-    if(raf) cancelAnimationFrame(raf);
-    box.classList.remove('ruby-tilting');
-    ['--rx','--ry','--gx','--gy'].forEach(function(v){box.style.removeProperty(v)});
-  });
-})();
-</script>
 </body>
 </html>
