@@ -844,25 +844,24 @@
 
         /* ===== Barra lateral escritorio: 6 puntos, el activo revela su icono ===== */
         @media(min-width:901px){
-            .side-rail{gap:2px;padding:8px 7px}
+            .side-rail{gap:5px;padding:8px 7px}
             .rail-link{
-                width:22px;height:22px;border-radius:50px;
+                width:42px;height:42px;border-radius:50%;
                 background:transparent!important;box-shadow:none!important;border:none!important;
-                transition:width .38s cubic-bezier(.34,1.4,.5,1),height .38s cubic-bezier(.34,1.4,.5,1),background .3s,color .3s,box-shadow .3s;
+                transition:background .35s ease,color .35s ease,box-shadow .35s ease;
             }
             .rail-link svg{
                 position:absolute;width:19px;height:19px;
-                opacity:0;transform:scale(.35) rotate(-30deg);
-                transition:opacity .25s,transform .35s cubic-bezier(.34,1.4,.5,1);
+                opacity:0;transform:none;
+                transition:opacity .3s ease;
             }
             .rail-link::before{
                 content:'';width:6px;height:6px;border-radius:50%;
                 background:currentColor;opacity:.72;
-                transition:opacity .2s,transform .3s;
+                transition:opacity .3s ease;
             }
-            .rail-link:hover,.rail-link.active{width:42px;height:42px}
-            .rail-link:hover svg,.rail-link.active svg{opacity:1;transform:none}
-            .rail-link:hover::before,.rail-link.active::before{opacity:0;transform:scale(.1)}
+            .rail-link:hover svg,.rail-link.active svg{opacity:1}
+            .rail-link:hover::before,.rail-link.active::before{opacity:0}
             html:not([data-theme="dark"]):root .side-rail .rail-link:hover:not(.active){
                 color:var(--t1)!important;background:rgba(255,255,255,.55)!important;box-shadow:0 6px 18px -8px rgba(70,72,85,.35)!important;
             }
