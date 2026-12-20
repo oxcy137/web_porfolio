@@ -430,51 +430,75 @@
         @keyframes sp{0%,100%{opacity:.3}50%{opacity:1}}
 
         .agrid{max-width:1000px;width:100%;display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center}
-        .aiw{position:relative}
-                .aib .hc-aw-h,.aib .hc-aw-v{position:absolute;inset:0;display:block;pointer-events:none}
-        .aib .hc-aw-h{z-index:6;
-            mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cpolygon fill='%23000' points='0,12 0,16 12,28 16,28 16,0 12,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cpolygon fill='%23000' points='0,12 0,16 12,28 16,28 16,0 12,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cpolygon fill='%23000' points='16,12 16,16 4,28 0,28 0,0 4,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cpolygon fill='%23000' points='16,12 16,16 4,28 0,28 0,0 4,0'/%3E%3C/svg%3E");
-            mask-size:100% 100%,16px 28px,16px 28px,16px 28px,16px 28px;
+        .aiw{position:relative;isolation:isolate}
+                        .afwrap{position:absolute;inset:-18px;display:block;pointer-events:none}
+        .afwrap-h{z-index:3;
+            mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='48' viewBox='0 0 36 48'%3E%3Cpolygon fill='%23000' points='0,4 36,40 36,48 0,12'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='48' viewBox='0 0 36 48'%3E%3Cpolygon fill='%23000' points='0,4 36,40 36,48 0,12'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='48' viewBox='0 0 36 48'%3E%3Cpolygon fill='%23000' points='0,4 36,40 36,48 0,12'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='48' viewBox='0 0 36 48'%3E%3Cpolygon fill='%23000' points='0,4 36,40 36,48 0,12'/%3E%3C/svg%3E");
+            mask-size:100% 100%,36px 48px,36px 48px,36px 48px,36px 48px;
             mask-repeat:no-repeat;
-            mask-position:0 0,0 calc(33.333% - 4.667px),0 calc(66.666% + 4.667px),100% calc(33.333% - 4.667px),100% calc(66.666% + 4.667px);
+            mask-position:0 0,0 calc(33.333% + 8px),0 calc(66.666% + 24px),100% calc(33.333% - 28px),100% calc(66.666% - 12px);
             mask-composite:exclude;
             mask-mode:alpha;
-            -webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cpolygon fill='%23000' points='0,12 0,16 12,28 16,28 16,0 12,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cpolygon fill='%23000' points='0,12 0,16 12,28 16,28 16,0 12,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cpolygon fill='%23000' points='16,12 16,16 4,28 0,28 0,0 4,0'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cpolygon fill='%23000' points='16,12 16,16 4,28 0,28 0,0 4,0'/%3E%3C/svg%3E");
-            -webkit-mask-size:100% 100%,16px 28px,16px 28px,16px 28px,16px 28px;
-            -webkit-mask-repeat:no-repeat;
-            -webkit-mask-position:0 0,0 calc(33.333% - 4.667px),0 calc(66.666% + 4.667px),100% calc(33.333% - 4.667px),100% calc(66.666% + 4.667px);
-            -webkit-mask-composite:xor;
         }
-        .aib .hc-aw-v{
-            mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon fill='%23000' points='0,12 12,0 16,0 28,12 28,16 0,16'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon fill='%23000' points='0,12 12,0 16,0 28,12 28,16 0,16'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon fill='%23000' points='0,0 28,0 28,4 16,16 12,16 0,4'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon fill='%23000' points='0,0 28,0 28,4 16,16 12,16 0,4'/%3E%3C/svg%3E");
-            mask-size:100% 100%,28px 16px,28px 16px,28px 16px,28px 16px;
+        .afwrap-v{inset:0;
+            -webkit-mask-size:100% 100%,48px 36px,48px 36px,48px 36px,48px 36px;
+            mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36' viewBox='0 0 48 36'%3E%3Cpolygon fill='%23000' points='4,0 12,0 48,36 40,36'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36' viewBox='0 0 48 36'%3E%3Cpolygon fill='%23000' points='4,0 12,0 48,36 40,36'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36' viewBox='0 0 48 36'%3E%3Cpolygon fill='%23000' points='4,0 12,0 48,36 40,36'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36' viewBox='0 0 48 36'%3E%3Cpolygon fill='%23000' points='4,0 12,0 48,36 40,36'/%3E%3C/svg%3E");
+            mask-size:100% 100%,48px 36px,48px 36px,48px 36px,48px 36px;
             mask-repeat:no-repeat;
-            mask-position:0 0,calc(33.333% - 4.667px) 0,calc(66.666% + 4.667px) 0,calc(33.333% - 4.667px) 100%,calc(66.666% + 4.667px) 100%;
+            mask-position:0 0,calc(33.333% + 8px) 0,calc(66.666% + 24px) 0,calc(33.333% - 28px) 100%,calc(66.666% - 12px) 100%;
             mask-composite:exclude;
             mask-mode:alpha;
-            -webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon fill='%23000' points='0,12 12,0 16,0 28,12 28,16 0,16'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon fill='%23000' points='0,12 12,0 16,0 28,12 28,16 0,16'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon fill='%23000' points='0,0 28,0 28,4 16,16 12,16 0,4'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpolygon fill='%23000' points='0,0 28,0 28,4 16,16 12,16 0,4'/%3E%3C/svg%3E");
-            -webkit-mask-size:100% 100%,28px 16px,28px 16px,28px 16px,28px 16px;
-            -webkit-mask-repeat:no-repeat;
-            -webkit-mask-position:0 0,calc(33.333% - 4.667px) 0,calc(66.666% + 4.667px) 0,calc(33.333% - 4.667px) 100%,calc(66.666% + 4.667px) 100%;
-            -webkit-mask-composite:xor;
         }
-        .aib .hc-armor{position:absolute;inset:0;display:block;pointer-events:none;padding:12px;
-            -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
-            -webkit-mask-composite:xor;
-            mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
-            mask-composite:exclude;
-            transition:filter .3s ease;
-        }
-        .aib .hc-armor{
+        .aframe{
+            position:absolute;display:block;inset:0;z-index:0;pointer-events:none;border-radius:42px;
+            padding:36px;
+            border:1px solid rgba(255,255,255,.55);
             background:
-                linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 14%,rgba(0,0,0,.45) 100%),
-                repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,transparent 1px 4px),
-                radial-gradient(circle at 6px 6px,rgba(255,255,255,.75) 0 1.2px,rgba(0,0,0,.55) 1.5px 2.2px,transparent 2.6px) 0 0/24px 24px,
-                linear-gradient(160deg,#FFC2CB 0%,#E03A50 22%,#8E1526 50%,#4A0710 72%,#C6233A 100%);
-            box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.65);
+                linear-gradient(135deg,transparent 16%,rgba(255,255,255,.6) 26%,transparent 36%),
+                radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.8),transparent 55%),
+                radial-gradient(110% 80% at 100% 100%,rgba(255,80,110,.4),transparent 62%),
+                linear-gradient(140deg,
+                    rgba(255,255,255,.46) 0%,
+                    rgba(255,255,255,.16) 32%,
+                    rgba(255,176,193,.22) 56%,
+                    rgba(220,20,60,.18) 78%,
+                    rgba(255,255,255,.36) 100%);
+            -webkit-backdrop-filter:blur(22px) saturate(1.9) brightness(1.04);
+            backdrop-filter:blur(22px) saturate(1.9) brightness(1.04);
+            -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            mask-composite:exclude;
         }
-        .aib:hover .hc-armor{filter:brightness(1.18) saturate(1.08)}
-        .aib{width:100%;aspect-ratio:4/5;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(220,20,60,.14));border:1px solid rgba(120,120,135,.26);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:box-shadow .4s,transform .4s,background .4s;backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);box-shadow:0 18px 45px rgba(10,10,25,.16),inset 0 1px 0 rgba(255,255,255,.5)}.aib::before{content:'';position:absolute;inset:-20%;background:radial-gradient(circle at 28% 22%,rgba(255,45,85,.34),transparent 55%),radial-gradient(circle at 78% 78%,rgba(92,118,255,.28),transparent 52%),radial-gradient(circle at 65% 18%,rgba(255,255,255,.2),transparent 42%);filter:blur(22px);z-index:0;pointer-events:none}
+        [data-theme="dark"] .aframe,.video-on .aframe{
+            border-color:rgba(255,205,218,.3);
+            background:
+                linear-gradient(135deg,transparent 16%,rgba(255,235,240,.34) 26%,transparent 36%),
+                radial-gradient(120% 80% at 0% 0%,rgba(255,225,235,.4),transparent 55%),
+                radial-gradient(110% 80% at 100% 100%,rgba(220,20,60,.4),transparent 62%),
+                linear-gradient(140deg,
+                    rgba(255,225,235,.32) 0%,
+                    rgba(255,160,185,.12) 34%,
+                    rgba(210,25,60,.24) 60%,
+                    rgba(85,8,24,.34) 82%,
+                    rgba(255,190,205,.22) 100%);
+        }
+        @media(max-width:768px){
+            .aframe{padding:24px;border-radius:36px}
+            .afwrap{inset:-12px}
+            .afwrap-v{inset:0}
+            .afwrap-h{
+                mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='36' viewBox='0 0 24 36'%3E%3Cpolygon fill='%23000' points='0,4 24,28 24,36 0,12'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='36' viewBox='0 0 24 36'%3E%3Cpolygon fill='%23000' points='0,4 24,28 24,36 0,12'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='36' viewBox='0 0 24 36'%3E%3Cpolygon fill='%23000' points='0,4 24,28 24,36 0,12'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='36' viewBox='0 0 24 36'%3E%3Cpolygon fill='%23000' points='0,4 24,28 24,36 0,12'/%3E%3C/svg%3E");
+                mask-size:100% 100%,24px 36px,24px 36px,24px 36px,24px 36px;
+                mask-position:0 0,0 calc(33.333% + 4px),0 calc(66.666% + 16px),100% calc(33.333% - 20px),100% calc(66.666% - 8px);
+            }
+            .afwrap-v{
+                mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 36 24'%3E%3Cpolygon fill='%23000' points='4,0 12,0 36,24 28,24'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 36 24'%3E%3Cpolygon fill='%23000' points='4,0 12,0 36,24 28,24'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 36 24'%3E%3Cpolygon fill='%23000' points='4,0 12,0 36,24 28,24'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 36 24'%3E%3Cpolygon fill='%23000' points='4,0 12,0 36,24 28,24'/%3E%3C/svg%3E");
+                mask-size:100% 100%,36px 24px,36px 24px,36px 24px,36px 24px;
+                mask-position:0 0,calc(33.333% + 4px) 0,calc(66.666% + 16px) 0,calc(33.333% - 20px) 100%,calc(66.666% - 8px) 100%;
+            }
+        }
+        .aib{width:100%;aspect-ratio:4/5;border-radius:24px;background:radial-gradient(circle at 28% 22%,rgba(255,45,85,.34),transparent 55%),radial-gradient(circle at 78% 78%,rgba(92,118,255,.28),transparent 52%),radial-gradient(circle at 65% 18%,rgba(255,255,255,.2),transparent 42%),linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(220,20,60,.14));border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;position:relative;transition:all .6s;backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);box-shadow:0 18px 45px rgba(10,10,25,.14)}
         .aib::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 50%);border-radius:24px}
         .aib svg{width:70px;height:70px;opacity:.3}
         .aib img.prof{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:24px;z-index:1;padding:6% 4% 0;box-sizing:border-box;filter:drop-shadow(0 18px 30px rgba(10,8,20,.28));transition:opacity .4s ease,transform .7s cubic-bezier(.4,0,.2,1)}.aib:hover .prof{transform:translateY(-2px) scale(1.015)}.img-up{position:absolute;right:12px;top:12px;z-index:8;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;padding:0 10px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;background:rgba(220,20,60,.9);color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 16px rgba(220,20,60,.28);transition:all .25s}.img-up:hover{background:var(--cr);transform:translateY(-1px)}.img-up.done{background:linear-gradient(135deg,#25d366,#1fa855);box-shadow:0 4px 14px rgba(37,211,102,.35)}.img-up.loading{animation:ppb 1s ease-in-out infinite}
@@ -1115,7 +1139,7 @@
 <!-- CONTENT_START -->
     <section class="hero" id="hero"><div class="glass hero-card"><div class="glass-inner"><div class="hero-label">Portfolio Creativo</div><h1 class="shimmer">Diseño &<br>Desarrollo</h1><p class="hero-text">Experiencias digitales minimalistas que conectan marcas con personas.</p><div class="hbtns"><a href="#projects" class="bm">Ver Proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="#contact" class="bg2">Contactar</a></div><div class="hstats"><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Proyectos</div></div><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Tecnologías</div></div><div class="stat"><div class="sn" data-count="5">0</div><div class="stxt">Años</div></div></div><button class="disc-btn" id="discBtn" type="button" aria-haspopup="dialog" aria-controls="discModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.2v5.2"/><circle cx="12" cy="7.7" r=".7" fill="currentColor" stroke="none"/></svg><span>Cómo se hizo</span></button></div></div><div class="scrl"><span>Scroll</span><div class="scrl-l"></div></div></section>
 
-    <section id="about"><div class="agrid"><div class="aiw rv"><div class="aib"><span class="hc-aw-h" aria-hidden="true"><span class="hc-aw-v"><span class="hc-armor"></span></span></span><img class="prof" id="profImg" alt="Foto de perfil" width="900" height="1125" loading="lazy" decoding="async" hidden><label class="img-up" id="profUp" title="Agregar/cambiar foto de perfil" aria-label="Agregar o cambiar foto de perfil">img<input type="file" id="profInput" accept="image/png,image/webp,image/jpeg" hidden></label></div></div><div class="rv rv-d2"><div class="glass acard"><div class="glass-inner"><div class="sl">Sobre Mí</div><h2 class="st shimmer">Pasión por el<br>diseño minimal</h2><p class="atxt">Diseñador y desarrollador enfocado en interfaces limpias y funcionales.</p><div class="tags"><span class="tag">UI/UX</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">GSAP</span><span class="tag">TypeScript</span><span class="tag">Figma</span></div></div></div></div></div></section>
+    <section id="about"><div class="agrid"><div class="aiw rv"><div class="aib"><span class="afwrap afwrap-h" aria-hidden="true"><span class="afwrap afwrap-v"><span class="aframe"></span></span></span><img class="prof" id="profImg" alt="Foto de perfil" width="900" height="1125" loading="lazy" decoding="async" hidden><label class="img-up" id="profUp" title="Agregar/cambiar foto de perfil" aria-label="Agregar o cambiar foto de perfil">img<input type="file" id="profInput" accept="image/png,image/webp,image/jpeg" hidden></label></div></div><div class="rv rv-d2"><div class="glass acard"><div class="glass-inner"><div class="sl">Sobre Mí</div><h2 class="st shimmer">Pasión por el<br>diseño minimal</h2><p class="atxt">Diseñador y desarrollador enfocado en interfaces limpias y funcionales.</p><div class="tags"><span class="tag">UI/UX</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">GSAP</span><span class="tag">TypeScript</span><span class="tag">Figma</span></div></div></div></div></div></section>
 
     <section class="projs" id="projects"><div class="sh rv"><div class="sl">Proyectos</div><h2 class="st shimmer">Trabajos<br>Seleccionados</h2><p class="ss">Tocá un trabajo para verlo en vivo. Los publicados se abren en una pestaña nueva.</p></div>
     <div class="pgrid" id="pgrid">
