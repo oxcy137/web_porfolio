@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { createReadStream, createWriteStream, existsSync, statSync, unlinkSync, renameSync, mkdirSync } from 'node:fs';
+import { createReadStream, createWriteStream, existsSync, statSync, unlinkSync, renameSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -7,6 +7,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 4173);
 const MAX_UPLOAD = 400 * 1024 * 1024;
+const MAX_IMAGE = 25 * 1024 * 1024;
 const IDS = new Set(['planb', 'zenflow', 'geardx', 'inkflow', 'scanner', 'gotham', 'lumi', 'marmol', 'axiom']);
 
 const MIME = {
@@ -98,10 +99,43 @@ function handleUpload(req, res, id) {
   req.pipe(out);
 }
 
+function handleImageUpload(req, res) {
+  const dir = path.join(ROOT, 'assets', 'img');
+  try { mkdirSync(dir, { recursive: true }); } catch {}
+  const dest = path.join(dir, 'profile.png');
+  const tmp = path.join(dir, `.profile.${process.pid}.${Date.now()}.tmp`);
+  const out = createWriteStream(tmp);
+  let size = 0, finished = false;
+  const fail = (code, msg) => {
+    if (finished) return; finished = true;
+    try { out.destroy(); } catch {}
+    try { unlinkSync(tmp); } catch {}
+    if (!res.headersSent) sendJson(res, code, { ok: false, error: msg });
+  };
+  req.on('data', (chunk) => {
+    size += chunk.length;
+    if (size > MAX_IMAGE) { req.resume(); fail(413, 'imagen demasiado grande'); }
+  });
+  req.on('aborted', () => fail(499, 'subida cancelada'));
+  out.on('error', () => fail(500, 'no se pudo escribir el archivo'));
+  out.on('finish', () => {
+    if (finished) return;
+    if (size === 0) { try { unlinkSync(tmp); } catch {} finished = true; return sendJson(res, 400, { ok: false, error: 'archivo vacío' }); }
+    let magic = Buffer.alloc(0);
+    try { magic = readFileSync(tmp).subarray(0, 8); } catch {}
+    if (!magic.equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) { try { unlinkSync(tmp); } catch {} finished = true; return sendJson(res, 400, { ok: false, error: 'formato inválido' }); }
+    try { renameSync(tmp, dest); } catch { try { unlinkSync(tmp); } catch {} return fail(500, 'no se pudo guardar'); }
+    finished = true;
+    sendJson(res, 200, { ok: true, bytes: size, file: 'assets/img/profile.png' });
+  });
+  req.pipe(out);
+}
+
 const server = http.createServer((req, res) => {
   let url;
   try { url = new URL(req.url, `http://${HOST}`); } catch { return sendJson(res, 400, { ok: false }); }
   if (url.pathname === '/__savevid' && req.method === 'POST') return handleUpload(req, res, url.searchParams.get('id') || '');
+  if (url.pathname === '/__saveimg' && req.method === 'POST') return handleImageUpload(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { ok: false, error: 'method not allowed' });
   const abs = safePath(url.pathname);
   if (!abs) return sendJson(res, 400, { ok: false, error: 'bad path' });
