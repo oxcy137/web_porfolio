@@ -1081,6 +1081,8 @@
         .fe-add{margin-left:auto;border:1px solid rgba(255,90,120,.35);background:rgba(220,20,60,.16);color:#ffb3c0;font-family:inherit;font-size:11px;font-weight:700;line-height:1;padding:7px 10px;border-radius:9px;cursor:pointer}
         .fe-add:active{transform:scale(.96)}
         .fe-cut{padding:8px 12px 10px;border-top:1px solid rgba(255,255,255,.06)}
+        .fe-cut.fe-new{animation:fePulse 1.2s ease}
+        @keyframes fePulse{0%{background:rgba(255,46,85,.22)}100%{background:transparent}}
         .fe-cut-h{display:flex;align-items:center;justify-content:space-between;padding:2px 0 0}
         .fe-cut-n{font-size:11px;font-weight:600;color:rgba(255,255,255,.65)}
         .fe-del{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);font-family:inherit;font-size:10px;font-weight:600;line-height:1;padding:6px 9px;border-radius:8px;cursor:pointer}
@@ -2152,6 +2154,9 @@ function genRes(){
     });
     sec.appendChild(sliderRow('Separación exterior',0,40,1,c.expand,'px',function(v){c.expand=v;commit()}));
     sec.appendChild(sliderRow('Radio de esquina',0,100,1,c.radius,'px',function(v){c.radius=v;commit()}));
+    var mnote=document.createElement('p'); mnote.className='fe-note';
+    mnote.textContent='Podés achicar cada lado del marco por separado con Arriba, Derecha, Abajo e Izquierda. «Ancho general» cambia los cuatro a la vez.';
+    sec.appendChild(mnote);
   }
 
   function renderCortes(sec,c){
@@ -2167,10 +2172,20 @@ function genRes(){
       var gc=document.createElement('span'); gc.className='fe-grp-c'; gc.textContent=list.length;
       var add=document.createElement('button'); add.type='button'; add.className='fe-add'; add.textContent='+ Añadir';
       add.addEventListener('click',function(){
-        c.cuts.push({side:side,pos:50,angle:45,width:8});
+        var cnt=list.length;
+        var newPos=Math.round((cnt+1)*100/(cnt+2)*10)/10;
+        c.cuts.push({side:side,pos:newPos,angle:45,width:8});
         save(); renderControls(); commit();
-        var els=sec.querySelectorAll('.fe-grp[data-side="'+side+'"] .fe-cut');
-        if(els.length) els[els.length-1].scrollIntoView({block:'nearest'});
+        requestAnimationFrame(function(){requestAnimationFrame(function(){
+          var grp2=ov&&ov.querySelector('.fe-grp[data-side="'+side+'"]');
+          var els=grp2?grp2.querySelectorAll('.fe-cut'):[];
+          var card=els[els.length-1];
+          if(card){
+            try{card.scrollIntoView({block:'nearest'})}catch(e){}
+            card.classList.add('fe-new');
+            setTimeout(function(){card.classList.remove('fe-new')},1200);
+          }
+        })});
       });
       gh.appendChild(gn); gh.appendChild(gc); gh.appendChild(add); grp.appendChild(gh);
       if(!list.length){
@@ -2195,7 +2210,7 @@ function genRes(){
       sec.appendChild(grp);
     });
     var hint=document.createElement('p'); hint.className='fe-note';
-    hint.textContent='Ángulo: inclinación del corte al cruzar el marco (0° = recto, 45° = diagonal). Posición: punto del borde donde nace el corte (0% = inicio del lado, 100% = final).';
+    hint.textContent='Cada «+ Añadir» suma un corte nuevo en ese lado (se coloca en una posición libre). Ángulo: inclinación del corte (0° = recto, 45° = diagonal). Posición: punto del borde donde nace el corte (0% = inicio, 100% = final).';
     sec.appendChild(hint);
   }
 
