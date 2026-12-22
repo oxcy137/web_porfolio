@@ -431,17 +431,16 @@
 
         .agrid{max-width:1000px;width:100%;display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center}
         .aiw{position:relative;isolation:isolate}
-                        .afshadow{position:absolute;inset:calc(0px - var(--fe,18px));border-radius:var(--frad,42px);pointer-events:none;z-index:0;
-            box-shadow:
+        .afshadow{position:absolute;inset:calc(0px - var(--fe,18px) - 30px);border-radius:calc(var(--frad,42px) + 30px);pointer-events:none;z-index:0}
+        .afshadow::before{content:'';position:absolute;inset:30px;border-radius:var(--frad,42px);box-shadow:
                 0 0 0 1px rgba(120,120,135,.30),
                 0 0 0 3px rgba(150,150,163,.24),
                 0 0 0 5px rgba(178,178,190,.18),
                 0 0 0 7px rgba(205,205,213,.12),
                 0 0 0 9px rgba(225,225,231,.07),
                 -8px -8px 18px rgba(255,255,255,.55),
-                10px 12px 28px rgba(70,72,85,.13);
-        }
-        [data-theme="dark"] .afshadow{box-shadow:
+                10px 12px 28px rgba(70,72,85,.13);}
+        [data-theme="dark"] .afshadow::before{box-shadow:
                 0 0 0 1px rgba(205,207,220,.24),
                 0 0 0 3px rgba(152,154,172,.18),
                 0 0 0 5px rgba(112,114,132,.16),
@@ -527,7 +526,7 @@
         }
                 @media(max-width:768px){
             .aframe{padding:var(--ft,24px) var(--fr,24px) var(--fb,24px) var(--fl,24px);border-radius:var(--frad,36px)}
-            .afshadow{inset:calc(0px - var(--fe,12px));border-radius:var(--frad,36px)}
+            .afshadow{inset:calc(0px - var(--fe,12px) - 30px);border-radius:calc(var(--frad,36px) + 30px)}
             .afwrap{inset:calc(0px - var(--fe,12px))}
             .afwrap-v{inset:0}
             .afwrap-h{
@@ -1997,13 +1996,15 @@ function genRes(){
     var t=bp.t||{};
     var num=function(v,d,min,max){v=+v;return isFinite(v)?Math.max(min,Math.min(max,v)):d};
     var cuts=Array.isArray(bp.cuts)?bp.cuts:def.cuts;
+    var tt={top:num(t.top,def.t.top,1,80),right:num(t.right,def.t.right,1,80),bottom:num(t.bottom,def.t.bottom,1,80),left:num(t.left,def.t.left,1,80)};
     return {
       expand:num(bp.expand,def.expand,0,60),
       radius:num(bp.radius,def.radius,0,120),
-      t:{top:num(t.top,def.t.top,1,80),right:num(t.right,def.t.right,1,80),bottom:num(t.bottom,def.t.bottom,1,80),left:num(t.left,def.t.left,1,80)},
+      t:tt,
       cuts:cuts.map(function(c){
         c=c||{};
-        return {side:['left','right','top','bottom'].indexOf(c.side)>-1?c.side:'left',pos:num(c.pos,50,0,100),angle:num(c.angle,45,-75,75),width:num(c.width,8,1,40)};
+        var side=['left','right','top','bottom'].indexOf(c.side)>-1?c.side:'left';
+        return {side:side,pos:num(c.pos,50,0,100),angle:num(c.angle,45,-75,75),width:num(c.width,8,1,40),thick:c.thick==null?null:num(c.thick,tt[side],2,tt[side])};
       })
     };
   }
@@ -2012,30 +2013,89 @@ function genRes(){
     return {desktop:normBp(cfg.desktop,FRAME_DEFAULT.desktop),mobile:normBp(cfg.mobile,FRAME_DEFAULT.mobile)};
   }
 
-  function cutLayer(side,cut,t){
-    var T=Math.max(1,+t[side]||1);
+  var SP=30;
+  function cutLayer(side,cut,t,ext,nextPos,withTrim){
+    ext=ext||0;
+    var T=Math.max(1,+t[side]||1), Te=T+ext;
     var ang=Math.max(-75,Math.min(75,+cut.angle||0));
-    var d=T*Math.tan(ang*Math.PI/180);
+    var tan=Math.tan(ang*Math.PI/180);
+    var d=Te*tan;
     var w=Math.max(1,+cut.width||1);
     var m=Math.abs(d)+w, y0=Math.max(0,-d);
     var horiz=(side==='left'||side==='right');
-    var outerA=(side==='left'||side==='top')?0:T, innerA=(side==='left'||side==='top')?T:0;
+    var fwd=(side==='left'||side==='top');
+    var outerA=fwd?0:Te, innerA=fwd?Te:0;
     var pts=horiz
       ?n(outerA)+','+n(y0)+' '+n(innerA)+','+n(y0+d)+' '+n(innerA)+','+n(y0+d+w)+' '+n(outerA)+','+n(y0+w)
       :n(y0)+','+n(outerA)+' '+n(y0+d)+','+n(innerA)+' '+n(y0+d+w)+','+n(innerA)+' '+n(y0+w)+','+n(outerA);
-    var mw=horiz?T:m, mh=horiz?m:T;
-    var svg="%3Csvg xmlns='http://www.w3.org/2000/svg' width='"+n(mw)+"' height='"+n(mh)+"' viewBox='0 0 "+n(mw)+" "+n(mh)+"'%3E%3Cpolygon fill='%23000' points='"+pts+"'/%3E%3C/svg%3E";
+    var polys="%3Cpolygon fill='%23000' points='"+pts+"'/%3E";
+    if(withTrim){
+      var thick=cut.thick==null?T:Math.max(1,Math.min(T,+cut.thick));
+      if(thick<T-0.5){
+        var xa=fwd?thick:Te-thick, xb=fwd?T:Te-T;
+        var yA=y0+w+xa*tan, yB=y0+w+xb*tan;
+        var wp=horiz
+          ?n(xa)+','+n(yA)+' '+n(xa)+','+n(m)+' '+n(xb)+','+n(m)+' '+n(xb)+','+n(yB)
+          :n(yA)+','+n(xa)+' '+n(m)+','+n(xa)+' '+n(m)+','+n(xb)+' '+n(yB)+','+n(xb);
+        polys+="%3Cpolygon fill='%23000' points='"+wp+"'/%3E";
+      }
+    }
+    var mw=horiz?Te:m, mh=horiz?m:Te;
+    var svg="%3Csvg xmlns='http://www.w3.org/2000/svg' width='"+n(mw)+"' height='"+n(mh)+"' viewBox='0 0 "+n(mw)+" "+n(mh)+"'%3E"+polys+"%3C/svg%3E";
     var p=Math.max(0,Math.min(100,+cut.pos||0))/100;
-    var K=p*m-(y0+w/2);
+    var K=ext>0 ? (ext - ext*tan - (y0+w/2) - 2*p*ext + p*m) : (p*m-(y0+w/2));
     var along='calc('+n(p*100)+'% '+(K>=0?'+':'-')+' '+n(Math.abs(K))+'px)';
     var pos=side==='left'?('0 '+along):side==='right'?('100% '+along):side==='top'?(along+' 0'):(along+' 100%');
     return {svg:svg,mw:mw,mh:mh,pos:pos};
   }
 
-  function maskRule(sel,cuts,t){
-    var ls=cuts.map(function(c){return cutLayer(c.side,c,t)});
+  function trimLayer(side,cut,t,nextPos){
+    var T=Math.max(1,+t[side]||1);
+    var thick=cut.thick==null?T:Math.max(1,Math.min(T,+cut.thick));
+    if(thick>=T-0.5) return null;
+    var ang=Math.max(-75,Math.min(75,+cut.angle||0));
+    var tan=Math.tan(ang*Math.PI/180);
+    var w=Math.max(1,+cut.width||1);
+    var p=Math.max(0,Math.min(100,+cut.pos||0))/100, np=Math.max(0,Math.min(100,+nextPos))/100;
+    var p2=np-p; if(p2<=0.005) return null;
+    var c1=w/2+T*Math.max(0,tan), c2=-(w+T*Math.max(0,tan));
+    if(p2*400+c2<4) return null;
+    var W=T-thick, X=p/(1-p2), K=c1+X*c2;
+    var along='calc('+n(X*100)+'% '+(K>=0?'+':'-')+' '+n(Math.abs(K))+'px)';
+    var height='calc('+n(p2*100)+'% '+(c2>=0?'+':'-')+' '+n(Math.abs(c2))+'px)';
+    var horiz=(side==='left'||side==='right');
+    var svg,mw,mh,pos;
+    if(horiz){
+      svg="%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 "+n(W)+" 100' preserveAspectRatio='none'%3E%3Crect x='0' y='0' width='"+n(W)+"' height='100' fill='%23000'/%3E%3C/svg%3E";
+      mw=W; mh=height;
+      pos=side==='left'?(n(thick)+'px '+along):('calc(100% - '+n(thick)+'px) '+along);
+    } else {
+      svg="%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 "+n(W)+"' preserveAspectRatio='none'%3E%3Crect x='0' y='0' width='100' height='"+n(W)+"' fill='%23000'/%3E%3C/svg%3E";
+      mw=height; mh=W;
+      pos=side==='top'?(along+' '+n(thick)+'px'):(along+' calc(100% - '+n(thick)+'px)');
+    }
+    return {svg:svg,mw:mw,mh:mh,pos:pos};
+  }
+
+  function maskRule(sel,cuts,t,ext,withTrims){
+    var ls=[];
+    ['left','right','top','bottom'].forEach(function(side){
+      var arr=cuts.filter(function(c){return c.side===side}).sort(function(a,b){return a.pos-b.pos});
+      arr.forEach(function(c,i){
+        var nx=i+1<arr.length?arr[i+1].pos:100;
+        ls.push(cutLayer(side,c,t,ext,nx,withTrims));
+        if(withTrims){
+          var tl=trimLayer(side,c,t,nx);
+          if(tl) ls.push(tl);
+        }
+      });
+    });
     var img=['linear-gradient(#000,#000)'], size=['100% 100%'], pos=['0 0'];
-    ls.forEach(function(l){img.push('url("data:image/svg+xml,'+l.svg+'")');size.push(n(l.mw)+'px '+n(l.mh)+'px');pos.push(l.pos)});
+    ls.forEach(function(l){
+      img.push('url("data:image/svg+xml,'+l.svg+'")');
+      size.push((typeof l.mw==='number'?n(l.mw)+'px':l.mw)+' '+(typeof l.mh==='number'?n(l.mh)+'px':l.mh));
+      pos.push(l.pos);
+    });
     var i=img.join(','), s=size.join(','), p=pos.join(',');
     return sel+'{'+
       '-webkit-mask-image:'+i+';mask-image:'+i+';'+
@@ -2055,13 +2115,16 @@ function genRes(){
   function buildFrameCSS(all){
     var d=split(all.desktop), m=split(all.mobile);
     return [
-      maskRule('.afwrap-h',d.h,all.desktop.t),
-      maskRule('.afwrap-v',d.v,all.desktop.t),
-      '@media(max-width:768px){'+maskRule('.afwrap-h',m.h,all.mobile.t)+maskRule('.afwrap-v',m.v,all.mobile.t)+'}',
-      maskRule('.fe-stage.fe-desktop .afwrap-h',d.h,all.desktop.t),
-      maskRule('.fe-stage.fe-desktop .afwrap-v',d.v,all.desktop.t),
-      maskRule('.fe-stage.fe-mobile .afwrap-h',m.h,all.mobile.t),
-      maskRule('.fe-stage.fe-mobile .afwrap-v',m.v,all.mobile.t)
+      maskRule('.afwrap-h',d.h,all.desktop.t,0,true),
+      maskRule('.afwrap-v',d.v,all.desktop.t,0,true),
+      maskRule('.afshadow',all.desktop.cuts,all.desktop.t,SP,false),
+      '@media(max-width:768px){'+maskRule('.afwrap-h',m.h,all.mobile.t,0,true)+maskRule('.afwrap-v',m.v,all.mobile.t,0,true)+maskRule('.afshadow',all.mobile.cuts,all.mobile.t,SP,false)+'}',
+      maskRule('.fe-stage.fe-desktop .afwrap-h',d.h,all.desktop.t,0,true),
+      maskRule('.fe-stage.fe-desktop .afwrap-v',d.v,all.desktop.t,0,true),
+      maskRule('.fe-stage.fe-desktop .afshadow',all.desktop.cuts,all.desktop.t,SP,false),
+      maskRule('.fe-stage.fe-mobile .afwrap-h',m.h,all.mobile.t,0,true),
+      maskRule('.fe-stage.fe-mobile .afwrap-v',m.v,all.mobile.t,0,true),
+      maskRule('.fe-stage.fe-mobile .afshadow',all.mobile.cuts,all.mobile.t,SP,false)
     ].join('\n');
   }
 
@@ -2142,20 +2205,21 @@ function genRes(){
     var h=document.createElement('div'); h.className='fe-sec-t'; h.textContent='Marco'; sec.appendChild(h);
     var t=c.t, sideRows={};
     var avg=function(){return Math.round((t.top+t.right+t.bottom+t.left)/4)};
+    var syncCuts=function(){var cs=ov&&ov.querySelector('#feSecCortes'); if(cs) renderCortes(cs,c)};
     var gen=sliderRow('Ancho general',2,70,1,avg(),'px',function(v){
       t.top=t.right=t.bottom=t.left=v;
       Object.keys(sideRows).forEach(function(k){sideRows[k]._set(v)});
-      commit();
+      syncCuts(); commit();
     });
     sec.appendChild(gen);
     [['Arriba','top'],['Derecha','right'],['Abajo','bottom'],['Izquierda','left']].forEach(function(p){
-      var r=sliderRow(p[0],2,70,1,t[p[1]],'px',function(v){t[p[1]]=v;gen._set(avg());commit()});
+      var r=sliderRow(p[0],2,70,1,t[p[1]],'px',function(v){t[p[1]]=v;gen._set(avg());syncCuts();commit()});
       sideRows[p[1]]=r; sec.appendChild(r);
     });
     sec.appendChild(sliderRow('Separación exterior',0,40,1,c.expand,'px',function(v){c.expand=v;commit()}));
     sec.appendChild(sliderRow('Radio de esquina',0,100,1,c.radius,'px',function(v){c.radius=v;commit()}));
     var mnote=document.createElement('p'); mnote.className='fe-note';
-    mnote.textContent='Podés achicar cada lado del marco por separado con Arriba, Derecha, Abajo e Izquierda. «Ancho general» cambia los cuatro a la vez.';
+    mnote.textContent='Podés achicar cada lado del marco por separado con Arriba, Derecha, Abajo e Izquierda. «Ancho general» cambia los cuatro a la vez. En cada corte, «Grosor tras el corte» afina el tramo del marco que sigue después de ese corte.';
     sec.appendChild(mnote);
   }
 
@@ -2205,12 +2269,14 @@ function genRes(){
         card.appendChild(sliderRow('Posición',0,100,0.1,cut.pos,'%',function(v){cut.pos=v;commit()}));
         card.appendChild(sliderRow('Ángulo',-75,75,1,cut.angle,'°',function(v){cut.angle=v;commit()}));
         card.appendChild(sliderRow('Ancho del corte',1,40,1,cut.width,'px',function(v){cut.width=v;commit()}));
+        var Tside=c.t[side];
+        card.appendChild(sliderRow('Grosor tras el corte',2,Tside,1,cut.thick==null?Tside:Math.min(Tside,cut.thick),'px',function(v){cut.thick=(v>=Tside-0.01)?null:v;commit()}));
         grp.appendChild(card);
       });
       sec.appendChild(grp);
     });
     var hint=document.createElement('p'); hint.className='fe-note';
-    hint.textContent='Cada «+ Añadir» suma un corte nuevo en ese lado (se coloca en una posición libre). Ángulo: inclinación del corte (0° = recto, 45° = diagonal). Posición: punto del borde donde nace el corte (0% = inicio, 100% = final).';
+    hint.textContent='Cada «+ Añadir» suma un corte nuevo en ese lado (se coloca en una posición libre). Ángulo: inclinación del corte (0° = recto, 45° = diagonal). Posición: punto del borde donde nace el corte (0% = inicio, 100% = final). Grosor tras el corte: ancho del tramo del marco que continúa después de ese corte (más bajo = más fino).';
     sec.appendChild(hint);
   }
 
